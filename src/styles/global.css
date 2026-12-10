@@ -467,6 +467,6 @@ body.no-float { padding-bottom: 0; }
 .pkg-dlg .list-includes li::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle, var(--brown) 0 2.5px, #fff 3px); }
 .pkg-dlg .prose { color: #fff; font-size: 14px; line-height: 1.55; }
 .pkg-dlg .pkg-sheet h3:has(+ h3.sub) { color: #bbb; font-size: 1rem; text-decoration: line-through; margin-bottom: 0; }
-.pkg-dlg .pkg-sheet h3.sub { color: var(--pink) !important; font: 700 1.45rem/1.25 var(--sans) !important; margin: .15em 0 .3em; }
+.pkg-dlg .pkg-sheet h3.sub { color: var(--pink) !important; font: 700 1.2rem/1.25 var(--sans) !important; margin: .15em 0 .3em; }
 .pkg-dlg .pkg-sheet .group > .cols-2:has(.btn) { grid-template-columns: 1fr; justify-content: stretch; gap: 10px; margin-top: 10px; }
 .pkg-dlg .pkg-sheet .btn { width: 100%; }
