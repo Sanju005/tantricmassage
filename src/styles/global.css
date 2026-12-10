@@ -270,10 +270,8 @@ hr { border: 0; border-top: 1px dashed var(--rose); margin: 2rem 0; }
 .pkg-sheet .list-highlights { background: #fff; }
 .pkg-sheet .rating { color: var(--text); }
 
-/* Blog page (dark, as the original) */
-.page-blog { background: #000; color: #fff; padding-bottom: 20px; }
-.page-blog h1 { color: #fff !important; }
-.page-blog .sub { color: #f5d300 !important; font-weight: 400 !important; }
+/* Blog page */
+.page-blog { padding-bottom: 20px; }
 .page-blog .post-card-title { color: #444; }
 
 /* ---------- Blog cards & posts ---------- */
