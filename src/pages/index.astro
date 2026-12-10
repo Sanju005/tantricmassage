@@ -103,7 +103,6 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   <!-- Choose a package + Client's questions -->
   <section class="sec-tight" id="faq">
     <div class="wrap">
-      <p class="btn-wrap center"><a class="btn btn-primary btn-lg" href="/packages/"><Icon name="arrow-right" size={20} /> {C(2)[0].text}</a></p>
       <div class="qa-head">
         <h2 class="title">{faqHead.text}</h2>
         <div class="online-now"><strong>{online.number}</strong><span>{online.title}</span></div>
@@ -205,10 +204,7 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
         {samples.imgs.map((i: any) => <Img src={i.src} alt={i.alt} class="media" sizes="(min-width: 700px) 270px, 45vw" />)}
         <a class="btn btn-green thumbs-btn" href="/gallery/">{samples.galleryBtn.button}</a>
       </div>
-      <div class="split">
-        <p class="btn-wrap center"><a class="btn btn-primary" href="/packages/"><Icon name="arrow-right" size={18} /> {C(2)[0].text}</a></p>
-        <Img src={samples.img.src} alt={samples.img.alt} class="media" />
-      </div>
+
     </div>
   </section>
 
@@ -221,7 +217,6 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
         <ol class="steps">
           {book.steps.map((s: any) => <li><strong>{s.step}</strong><Icon name={s.icon} size={34} /><span>{s.title}</span></li>)}
         </ol>
-        <p class="btn-wrap center"><a class="btn btn-primary" href="/packages/"><Icon name="arrow-right" size={18} /> {C(2)[0].text}</a></p>
       </div>
       <Img src={book.img.src} alt={book.img.alt} class="media" />
     </div>

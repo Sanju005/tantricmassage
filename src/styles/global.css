@@ -27,7 +27,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 20px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; font: 15px/1.7 var(--sans); color: var(--text); background: var(--bg); overflow-x: hidden; padding-bottom: 52px; }
+body { margin: 0; font: 15px/1.7 var(--sans); color: var(--text); background: var(--bg); overflow-x: hidden; padding-bottom: 84px; }
 img, video { max-width: 100%; height: auto; display: block; }
 a { color: var(--pink-dark); }
 a:hover { color: var(--pink); }
@@ -327,9 +327,16 @@ hr { border: 0; border-top: 1px dashed var(--rose); margin: 2rem 0; }
 .footer-links a { color: #fff; text-decoration: none; }
 .footer-links a:hover { color: var(--pink); }
 .footer-band { background: var(--band); height: 36px; }
-.bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; height: 52px; background: #000; display: grid; grid-template-columns: repeat(4, 1fr); }
-.bottom-bar a { display: grid; place-items: center; color: var(--band); }
-.bottom-bar a:hover { color: #fff; }
+.float-pkg { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 60; width: min(92vw, 360px); min-height: 54px; display: grid; place-items: center;
+  border-radius: 999px; text-decoration: none; color: #fff; font: 800 14px/1.2 "Open Sans", "Segoe UI", Arial, sans-serif; letter-spacing: .03em; overflow: hidden;
+  background: linear-gradient(180deg, #ff3fb0 0%, #ff0096 48%, #e6007f 52%, #ff1aa3 100%);
+  box-shadow: 0 6px 18px rgba(214, 0, 126, .45), inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -2px 0 rgba(0, 0, 0, .12); }
+.float-pkg:hover { color: #fff; filter: brightness(1.05); }
+.float-pkg span { position: relative; z-index: 1; }
+.float-pkg::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: -40%; width: 26%; transform: skewX(-25deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .75), transparent); animation: pkg-shine 3.2s ease-in-out infinite; }
+@keyframes pkg-shine { 0%, 55% { left: -40%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .float-pkg::after { animation: none; left: 62%; } }
 :is(.page-ladies, .page-couple, .page-men, .page-ladies-package) .cols > .col .small { text-align: center; }
 .icon-grid svg, .steps svg { stroke-width: 2.6; }
 .page .pbar + .pbar { margin-top: 14px; }

@@ -102,12 +102,9 @@ const path = Astro.url.pathname;
     <div class="footer-band"></div>
   </footer>
 
-  <nav class="bottom-bar" aria-label="Quick links">
-    <a href="/" aria-label="Home"><Icon name="home" size={24} /></a>
-    <a href="/packages/" aria-label="Packages"><Icon name="lotus" size={26} /></a>
-    <a href={LINKS.whatsapp} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><Icon name="whatsapp" size={24} /></a>
-    <a href={LINKS.telegram} target="_blank" rel="noopener" aria-label="Chat on Telegram"><Icon name="telegram" size={24} /></a>
-  </nav>
+  {path !== '/packages/' && (
+    <a class="float-pkg" href="/packages/"><span>SEE MASSAGE PACKAGES</span></a>
+  )}
 
   <script is:inline>
     (function () {
