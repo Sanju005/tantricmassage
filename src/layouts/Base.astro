@@ -140,22 +140,6 @@ const isPkgPage = ['/packages/', '/ladies/', '/couple/', '/men/', '/ladies-packa
     document.querySelectorAll('dialog.pkg-dlg').forEach(function (d) {
       d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); // tap on backdrop closes
     });
-    // answers from the package quiz (?who=&place=&dur=): pre-fill the booking messages
-    (function () {
-      var u = new URLSearchParams(location.search), who = u.get('who'), place = u.get('place'), dur = u.get('dur');
-      var row = document.querySelector('.pkg-row');
-      if (!who || !row) return;
-      var whoTxt = who === 'couple' ? 'A Couple' : 'A Lady';
-      var extra = '\n• I am: ' + whoTxt + (place ? '\n• Place: ' + place : '') + (dur ? '\n• Duration: ' + dur : '');
-      document.querySelectorAll('.pkg-dlg a[href*="text="]').forEach(function (a) {
-        try {
-          var l = new URL(a.href), q = [];
-          l.searchParams.set('text', (l.searchParams.get('text') || '') + extra);
-          l.searchParams.forEach(function (v, k) { q.push(k + '=' + encodeURIComponent(v)); }); // %20, not "+", for chat apps
-          a.href = l.origin + l.pathname + '?' + q.join('&');
-        } catch (err) {}
-      });
-    })();
     // pagination dots for swipeable rows ([data-dots])
     document.querySelectorAll('[data-dots]').forEach(function (s) {
       var kids = s.children.length; if (kids < 2) return;

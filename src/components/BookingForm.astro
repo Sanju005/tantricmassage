@@ -37,13 +37,14 @@ const { id = 'booking-form', title } = Astro.props;
 </form>
 
 <script>
-  // Build a WhatsApp message from the chosen options and open wa.me.
+  import { LINKS, bookingText } from '../config';
+  // Build a WhatsApp message from the chosen options and open WhatsApp.
   document.querySelectorAll<HTMLFormElement>('form.wa-form').forEach((form) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const d = new FormData(form);
       const v = (k: string) => String(d.get(k) ?? '').trim();
-      const lines = ['Hi 🙂..I would like to book a session.'];
+      const lines = [bookingText('a session')];
       const add = (label: string, value: string) => value && lines.push(`${label}: ${value}`);
       add('Are you', v('Are you'));
       add('Package', v('Package'));

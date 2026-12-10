@@ -1,8 +1,7 @@
 ---
 /**
  * "See massage packages" quiz: opens from the floating button (and any [data-quiz] link).
- * Steps: who → place → duration → notice → loading → the Ladies or Couple package page,
- * with the answers in the URL (?who=&place=&dur=) so the booking messages there are pre-filled.
+ * Steps: who → place → duration → notice → loading → the Ladies or Couple package page.
  * Without JS the floating button is a plain link to /packages/.
  */
 import Icon from './Icon.astro';
@@ -91,9 +90,7 @@ const DURATIONS = ['1 hr', '1.30 hrs', '2 hrs', '2.30 hrs', '3 hrs'];
       msgs.forEach(function (m, k) { timers.push(setTimeout(function () { el.textContent = m; }, k * step)); });
       timers.push(setTimeout(function () {
         setBar(100);
-        var who = val('q-who');
-        location.href = (who === 'couple' ? '/couple/' : '/ladies/') + '?who=' + who +
-          '&place=' + encodeURIComponent(val('q-place')) + '&dur=' + encodeURIComponent(labels[range.value]);
+        location.href = val('q-who') === 'couple' ? '/couple/' : '/ladies/';
       }, msgs.length * step));
     }
 

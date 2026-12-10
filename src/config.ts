@@ -12,11 +12,22 @@ export const SITE = {
 
 /** Site-wide chat buttons (same links as the WordPress site). */
 export const LINKS = {
-  whatsapp: 'https://api.whatsapp.com/send?phone=60164649008&text=Hi..☺️%20I%20would%20like%20to%20know%20about%20massage',
+  whatsapp: 'https://api.whatsapp.com/send?phone=60164649008&text=Hi..%E2%98%BA%EF%B8%8F%20I%20would%20like%20to%20know%20about%20massage',
   telegram: 'https://t.me/+60164649008',
-  /** Booking form opens this with the chosen options as ?text= */
+  /** Booking form: plain fallback link (no JS) */
   waBase: 'https://wa.me/60164649008',
+  /** WhatsApp chat with a pre-filled message: append encodeURIComponent(text) */
+  waSend: 'https://api.whatsapp.com/send?phone=60164649008&text=',
 };
+
+/**
+ * ☺️ (U+263A + U+FE0F) instead of 🙂: it is a single UTF-16 unit, so WhatsApp/Telegram
+ * "click to chat" links never turn it into � – shows as a smiley on iOS, Android and desktop.
+ */
+export const SMILE = '☺️';
+
+/** Booking message used by every "Book With WhatsApp/Telegram" button. */
+export const bookingText = (what: string) => `Hi I'm browsing tantricmassage.pro\nI would like to book ${what}.. ${SMILE}`;
 
 /** Main menu – same items and labels as the WordPress menu. */
 export const NAV = [

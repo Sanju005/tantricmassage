@@ -1,3 +1,4 @@
+import { bookingText } from '../config';
 import popups from '../data/popups.json';
 
 export type Node = { t: string; c?: Node[]; [k: string]: any };
@@ -34,6 +35,7 @@ export function prepare(tree: Node[], { h1 = true } = {}): Node[] {
         else if (n.tag === 'h1') n.tag = 'h2';
       }
       if (n.t === 'html') n.html = styleHtml(n.html);
+      if (typeof n.href === 'string') n.href = bookingHref(n.href);
       if (n.t === 'column') {
         const heading = (n.c || []).find((k) => k.t === 'h' && POPUP_BY_NAME[String(k.text).replace(/\s*PACKAGE$/i, '').toUpperCase()]);
         walk(n.c || [], heading ? POPUP_BY_NAME[String(heading.text).replace(/\s*PACKAGE$/i, '').toUpperCase()] : columnHeading);
@@ -101,3 +103,13 @@ export function resolveHref(href: string): string {
 }
 
 export const strip = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+
+/**
+ * Package booking links from the export ("Hi 🙂..I would like to book DAY package for lady?")
+ * get the new message text, cleanly percent-encoded.
+ */
+export function bookingHref(href: string): string {
+  const m = href.match(/^(.*?[?&])text=.*?book\s+(\w+)\s+package\s+for\s+(?:a\s+)?(\w+)/i);
+  if (!m) return href;
+  return `${m[1]}text=${encodeURIComponent(bookingText(`${m[2].toUpperCase()} package for ${m[3].toLowerCase()}`))}`;
+}
