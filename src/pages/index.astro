@@ -164,7 +164,7 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
       </div>
       <div class="bars">
         {healing.bars.map((b: any) => (
-          <div class="pbar"><span style={`width:${b.percent}%`}>{b.text} <b>{b.percent}%</b></span></div>
+          <div class="pbar" style={`--w:${b.percent}%`}><span>{b.text} <b data-to={b.percent}>{b.percent}%</b></span></div>
         ))}
       </div>
     </div>

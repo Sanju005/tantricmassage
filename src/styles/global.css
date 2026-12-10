@@ -141,8 +141,8 @@ hr { border: 0; border-top: 1px dashed var(--rose); margin: 2rem 0; }
 .rok { position: absolute; right: 10px; top: 8px; color: var(--check); }
 .rcard.tip header { background: var(--tan); color: #111; font-size: 14px; }
 
-.pill-row { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--tan); margin-top: 18px; }
-@media (min-width: 768px) { .pill-row { grid-template-columns: repeat(4, 1fr); } }
+.pill-row { display: none; border-top: 1px solid var(--tan); margin-top: 18px; }
+@media (min-width: 768px) { .pill-row { display: grid; grid-template-columns: repeat(4, 1fr); } }
 .pill-row a { justify-self: center; margin: 10px 0; }
 .pill-row a + a { position: relative; }
 
@@ -386,3 +386,8 @@ hr { border: 0; border-top: 1px dashed var(--rose); margin: 2rem 0; }
 .slider-qa .rcard header { gap: 0; }
 .slider-qa .rcard p { line-height: 1.5; }
 .slider-qa .rq { line-height: 1.35; }
+
+/* Progress bars fill on scroll (JS adds .anim, then .in when visible) */
+.pbar span { width: var(--w, 100%); overflow: hidden; white-space: nowrap; }
+.pbar.anim span { width: 0; min-width: 0; padding-left: 0; padding-right: 0; transition: width 1.6s cubic-bezier(.22, .61, .36, 1), padding .3s; }
+.pbar.anim.in span { width: var(--w, 100%); padding-left: 14px; padding-right: 14px; }
