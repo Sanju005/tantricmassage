@@ -46,7 +46,15 @@ export function prepare(tree: Node[], { h1 = true } = {}): Node[] {
     }
   };
   walk(out);
-  return out;
+  return pruneEmail(out);
+}
+
+/** No email booking: drop mailto links/buttons and any column or section left empty. */
+function pruneEmail(nodes: Node[]): Node[] {
+  return nodes
+    .filter((n) => !(['h', 'btn'].includes(n.t) && String(n.href || '').startsWith('mailto:')))
+    .map((n) => (n.c ? { ...n, c: pruneEmail(n.c) } : n))
+    .filter((n) => !(['section', 'container', 'column'].includes(n.t) && n.c && n.c.length === 0));
 }
 
 /** Plain text of a subtree (for FAQ schema etc.). */
