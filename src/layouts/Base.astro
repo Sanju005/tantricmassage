@@ -105,9 +105,10 @@ const isPkgPage = ['/packages/', '/ladies/', '/couple/', '/men/', '/ladies-packa
     <div class="footer-band"></div>
   </footer>
 
-  {!isPkgPage && (
-    <a class="float-pkg" href="/packages/" aria-haspopup="dialog"><span>SEE MASSAGE PACKAGES</span></a>
-  )}
+  <div class={`float-bar${isPkgPage ? ' wa-only' : ''}`}>
+    {!isPkgPage && <a class="float-pkg" href="/packages/" aria-haspopup="dialog"><span>SEE MASSAGE PACKAGES</span></a>}
+    <a class="float-wa" href={LINKS.waFloat} target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><Icon name="whatsapp" size={30} /></a>
+  </div>
   {!isPkgPage && <PackageQuiz />}
 
   <script is:inline>

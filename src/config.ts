@@ -14,6 +14,8 @@ export const SITE = {
 export const LINKS = {
   whatsapp: 'https://api.whatsapp.com/send?phone=60164649008&text=Hi..%E2%98%BA%EF%B8%8F%20I%20would%20like%20to%20know%20about%20massage',
   telegram: 'https://t.me/+60164649008',
+  /** floating WhatsApp button next to SEE MASSAGE PACKAGES */
+  waFloat: 'https://api.whatsapp.com/send?phone=60164649008&text=' + encodeURIComponent("Hi..I'm from tantricmassage.pro, I would like to know about Tantric Yoni Massage..? \u263A\uFE0F"),
   /** Booking form: plain fallback link (no JS) */
   waBase: 'https://wa.me/60164649008',
   /** WhatsApp chat with a pre-filled message: append encodeURIComponent(text) */
