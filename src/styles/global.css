@@ -58,7 +58,7 @@ hr { border: 0; border-top: 1px dashed var(--rose); margin: 2rem 0; }
   .nav-toggle { display: none; }
   .site-nav { display: block; position: static; background: none; box-shadow: none; }
   .site-nav ul { display: flex; flex-wrap: wrap; justify-content: center; }
-  .site-nav a { border: 0; padding: 16px 21px 12px; font-size: 13px; position: relative; }
+  .site-nav a { border: 0; padding: 16px clamp(8px, 1.1vw, 21px) 12px; font-size: 13px; position: relative; }
   .site-nav a[aria-current="page"]::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 3px; background: var(--pink); }
   .site-nav a:hover { color: var(--pink); }
 }

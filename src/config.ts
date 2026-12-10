@@ -39,6 +39,7 @@ export const NAV = [
   { label: "Client's Questions", href: '/faq/' },
   { label: 'How to Book?', href: '/contact/' },
   { label: 'How to fine FAKES!', href: '/treatments/' },
+  { label: 'Blog', href: '/blog/' },
 ];
 
 /** Extra links shown in the footer (pages that were not in the WordPress menu). */
@@ -48,6 +49,5 @@ export const FOOTER_EXTRA = [
   { label: 'Couple', href: '/couple/' },
   { label: 'Men', href: '/men/' },
   { label: 'Gallery', href: '/gallery/' },
-  { label: 'Blog', href: '/blog/' },
   { label: 'Anonymous Booking', href: '/anonymous-booking/' },
 ];
