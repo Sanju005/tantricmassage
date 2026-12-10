@@ -312,15 +312,15 @@ hr { border: 0; border-top: 1px dashed var(--rose); margin: 2rem 0; }
 .req { color: #e00; }
 
 /* ---------- Footer & bottom bar ---------- */
-.footer-bar { background: var(--footer); color: #fff; padding: 12px 0; font: 11px/1.5 var(--head); }
+.footer-bar { background: #f9d6de; color: #33271a; padding: 16px 0; font: 12px/1.6 var(--head); border-top: 1px solid #f0b8c6; }
 .footer-inner { display: grid; gap: 8px; }
 @media (min-width: 768px) { .footer-inner { grid-template-columns: 1fr 1fr; gap: 40px; } }
 .copyright { margin: 0; }
 .footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
-.footer-links li + li::before { content: "|"; margin: 0 5px; color: #fff; }
-.footer-links a { color: #fff; text-decoration: none; }
+.footer-links li + li::before { content: "|"; margin: 0 6px; color: var(--rose); }
+.footer-links a { color: #33271a; text-decoration: none; font-weight: 600; }
 .footer-links a:hover { color: var(--pink); }
-.footer-band { background: var(--band); height: 36px; }
+.footer-band { background: var(--pink); height: 6px; }
 .float-pkg { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 60; width: min(92vw, 360px); min-height: 54px; display: grid; place-items: center;
   border-radius: 999px; text-decoration: none; color: #fff; font: 800 14px/1.2 "Open Sans", "Segoe UI", Arial, sans-serif; letter-spacing: .03em; overflow: hidden;
   background: #ff0096; border: 1px solid #000;
