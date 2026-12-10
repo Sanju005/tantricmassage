@@ -294,4 +294,35 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
     }, { rootMargin: '200px' });
     io.observe(box);
   }
+
+  // Smooth entry animation on scroll for headings, icons and buttons.
+  // Only elements below the first screen are animated (nothing visible on load is hidden; no-JS shows all).
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const groups: [string, string][] = [
+      ['.home .title, .home .subtitle, .home h2, .home h3', 'rv'],
+      ['.home .stat-box, .home .tile, .home .steps li, .home .icon-grid li', 'rv rv-pop'],
+      ['.home .btn, .home .tan-pill, .home .pill-row a', 'rv rv-pop'],
+    ];
+    const seen = new Set<Element>();
+    const perParent = new Map<Element, number>();
+    const reveal = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('in');
+        reveal.unobserve(e.target);
+      }
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    for (const [sel, cls] of groups) {
+      document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
+        if (seen.has(el) || el.getBoundingClientRect().top < innerHeight) return;
+        seen.add(el);
+        const parent = el.parentElement!;
+        const i = perParent.get(parent) ?? 0;
+        perParent.set(parent, i + 1);
+        el.style.setProperty('--rv-d', `${Math.min(i, 5) * 80}ms`); // small stagger inside a row
+        el.className += ' ' + cls;
+        reveal.observe(el);
+      });
+    }
+  }
 </script>
