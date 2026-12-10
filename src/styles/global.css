@@ -27,6 +27,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 20px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { overflow-x: clip; }
 body { margin: 0; font: 15px/1.7 var(--sans); color: var(--text); background: var(--bg); overflow-x: hidden; padding-bottom: 84px; }
 img, video { max-width: 100%; height: auto; display: block; }
 a { color: var(--pink-dark); }
@@ -95,6 +96,7 @@ hr { border: 0; border-top: 1px dashed var(--rose); margin: 2rem 0; }
 .u-title { color: var(--rose); text-decoration: underline; font: 500 1.35rem/1.3 var(--sans); margin-top: .8em; }
 .media { width: 100%; object-fit: cover; }
 .split { display: grid; gap: 20px; align-items: center; }
+.split > * { min-width: 0; } /* let carousels/sliders shrink instead of widening the page */
 .split-top { align-items: start; }
 @media (min-width: 768px) { .split { grid-template-columns: 1fr 1fr; gap: 16px 18px; } }
 .prose { font-size: 14px; }
@@ -321,7 +323,7 @@ hr { border: 0; border-top: 1px dashed var(--rose); margin: 2rem 0; }
 .footer-links a { color: #33271a; text-decoration: none; font-weight: 600; }
 .footer-links a:hover { color: var(--pink); }
 .footer-band { background: var(--pink); height: 6px; }
-.float-bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 60; width: min(94vw, 440px); display: flex; gap: 8px; pointer-events: none; }
+.float-bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 60; width: min(calc(100% - 20px), 440px); display: flex; gap: 8px; pointer-events: none; }
 .float-bar > a { pointer-events: auto; }
 .float-bar.wa-only { left: auto; right: 14px; transform: none; width: auto; }
 .float-wa { flex: none; width: 74px; min-height: 54px; display: grid; place-items: center; border-radius: 999px; background: #fff; color: var(--pink); border: 1px solid #000; box-shadow: 0 6px 18px rgba(214, 0, 126, .3); }
@@ -481,6 +483,7 @@ body.no-float { padding-bottom: 0; }
 @media (min-width: 1000px) { .post-slider > li { flex-basis: calc((100% - 32px) / 3); } }
 
 /* home: entry animation on scroll (classes added by script, only below the first screen) */
-.rv { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.22, .61, .36, 1); transition-delay: var(--rv-d, 0s); }
-.rv.rv-pop { transform: translateY(16px) scale(.86); }
-.rv.in { opacity: 1; transform: none; }
+/* translate/scale (not transform) so elements that are positioned with transform keep their place */
+.rv { opacity: 0; translate: 0 24px; transition: opacity .7s ease, translate .7s cubic-bezier(.22, .61, .36, 1), scale .7s cubic-bezier(.22, .61, .36, 1); transition-delay: var(--rv-d, 0s); }
+.rv.rv-pop { translate: 0 16px; scale: .86; }
+.rv.in { opacity: 1; translate: none; scale: none; }
