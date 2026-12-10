@@ -190,7 +190,6 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
         <h2 class="title">{privacy.h.text}</h2>
         {privacy.blocks.map((b) => <><h3 class="u-title">{b.h.text}</h3><div class="prose small-prose" set:html={b.html.html} /></>)}
       </div>
-      <p class="pair-badges">{privacy.badges.map((b: string) => <span>{b}</span>)}</p>
     </div>
   </section>
 

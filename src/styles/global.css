@@ -163,9 +163,6 @@ hr { border: 0; border-top: 1px dashed var(--rose); margin: 2rem 0; }
 
 .two-lists { display: grid; gap: 0 20px; }
 @media (min-width: 560px) { .two-lists { grid-template-columns: 1fr 1fr; } }
-.pair-badges { display: flex; justify-content: center; gap: 0; margin: 0; }
-.pair-badges span { color: var(--pink); font: 700 1.3rem/1.2 var(--head); padding: 0 40px; }
-.pair-badges span + span { border-left: 1px solid #000; }
 
 .thumbs { position: relative; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 6px 0 16px; }
 @media (min-width: 768px) { .thumbs { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
