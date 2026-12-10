@@ -5,6 +5,7 @@ import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from '../components/Icon.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PackageQuiz from '../components/PackageQuiz.astro';
 import { uploadImage } from '../lib/images';
 import { SITE, LINKS, NAV, FOOTER_EXTRA } from '../config';
 
@@ -103,8 +104,9 @@ const path = Astro.url.pathname;
   </footer>
 
   {path !== '/packages/' && (
-    <a class="float-pkg" href="/packages/"><span>SEE MASSAGE PACKAGES</span></a>
+    <a class="float-pkg" href="/packages/" aria-haspopup="dialog"><span>SEE MASSAGE PACKAGES</span></a>
   )}
+  <PackageQuiz />
 
   <script is:inline>
     (function () {
