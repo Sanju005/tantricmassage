@@ -1,0 +1,13 @@
+---
+import Page from '../layouts/Page.astro';
+import page from '../data/pages/faq.json';
+import { findAll } from '../lib/tree';
+
+const qa = findAll(page.tree as any, 'reviews').flatMap((r) => r.items).filter((i: any) => i.title && i.content);
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: qa.map((i: any) => ({ '@type': 'Question', name: i.title, acceptedAnswer: { '@type': 'Answer', text: i.content } })),
+};
+---
+<Page page={page} jsonLd={[faqLd]} />

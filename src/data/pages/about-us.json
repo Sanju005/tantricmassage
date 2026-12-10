@@ -1,0 +1,67 @@
+{
+ "slug": "about-us",
+ "title": "About Us",
+ "seoTitle": "",
+ "description": "",
+ "date": "2023-08-08 03:15:30",
+ "modified": "2024-11-06 03:08:53",
+ "ogImage": null,
+ "tree": [
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "About Us...",
+       "href": ""
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Book now for a relaxing massage session...",
+       "href": ""
+      }
+     ],
+     "size": 100
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "src": "2023/08/1-4.jpg",
+       "alt": "",
+       "t": "img",
+       "href": "",
+       "caption": ""
+      }
+     ],
+     "size": 50
+    },
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "html",
+       "html": "<p>Welcome to Professional Healing, your sanctuary for holistic healing through massage therapy. Our skilled team of certified massage therapists is committed to guiding you on a transformative journey to wellness. With a fusion of ancient techniques and modern approaches, we offer a variety of massages tailored to your unique needs. Our mission is to relieve stress, alleviate discomfort, and promote overall well-being in a serene and professional environment. Join us to experience the power of healing touch and embark on a path to rejuvenation and vitality. </p>"
+      },
+      {
+       "t": "btn",
+       "text": "SEE PACKAGE & BOOK",
+       "href": "/packages/"
+      }
+     ],
+     "size": 50
+    }
+   ]
+  }
+ ]
+}

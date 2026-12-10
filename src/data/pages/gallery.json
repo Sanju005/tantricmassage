@@ -1,0 +1,769 @@
+{
+ "slug": "gallery",
+ "title": "Gallery",
+ "seoTitle": "",
+ "description": "",
+ "date": "2025-05-18 11:25:26",
+ "modified": "2025-09-25 03:53:04",
+ "ogImage": null,
+ "tree": [
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Gallery",
+       "href": ""
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "This gallery images only for learning purpose only",
+       "href": ""
+      }
+     ],
+     "size": 100
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "video",
+       "youtube": "https://www.youtube.com/watch?v=XHOmBV4js_E",
+       "hosted": "https://tantricmassage.pro/wp-content/uploads/2025/05/9rdOpd4nYciU914c.mp4",
+       "type": "hosted"
+      }
+     ],
+     "size": 100
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "src": "2025/05/sel-1.jpg",
+       "alt": "",
+       "t": "img",
+       "href": "",
+       "caption": ""
+      }
+     ],
+     "size": 25
+    },
+    {
+     "t": "column",
+     "c": [
+      {
+       "src": "2025/05/sel-4.jpg",
+       "alt": "",
+       "t": "img",
+       "href": "",
+       "caption": ""
+      }
+     ],
+     "size": 25
+    },
+    {
+     "t": "column",
+     "c": [
+      {
+       "src": "2025/05/sel-3.jpg",
+       "alt": "",
+       "t": "img",
+       "href": "",
+       "caption": ""
+      }
+     ],
+     "size": 25
+    },
+    {
+     "t": "column",
+     "c": [
+      {
+       "src": "2025/05/sel-2.jpg",
+       "alt": "",
+       "t": "img",
+       "href": "",
+       "caption": ""
+      }
+     ],
+     "size": 25
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "btn",
+       "text": "CHOOSE A PACKAGE",
+       "href": "popup:1625"
+      }
+     ],
+     "size": 100
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "h",
+       "tag": "h4",
+       "text": "Why Me?",
+       "href": ""
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Why I'm the best service provider in Kualalumpur ?",
+       "href": ""
+      },
+      {
+       "t": "section",
+       "c": [
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "8+ Years Experience",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-hand-sparkles"
+          }
+         ],
+         "size": 33
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "100% Private & Safe",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-user-lock"
+          }
+         ],
+         "size": 33
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "Professionalism and Ethics",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-handshake"
+          }
+         ],
+         "size": 33
+        }
+       ]
+      },
+      {
+       "t": "section",
+       "c": [
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "A Trusted Male Massuer",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-user"
+          }
+         ],
+         "size": 33
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "Friendly & Respectful",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-user-friends"
+          }
+         ],
+         "size": 33
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "No hiding or agent fees",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-money-check-alt"
+          }
+         ],
+         "size": 33
+        }
+       ]
+      },
+      {
+       "t": "section",
+       "c": [
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "Unique Massage Techniques",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-leaf"
+          }
+         ],
+         "size": 33
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "Guaranteed Benefits",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-thumbs-up"
+          }
+         ],
+         "size": 33
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "Trusted Client Reviews",
+           "desc": "",
+           "href": "",
+           "icon": ""
+          }
+         ],
+         "size": 33
+        }
+       ]
+      }
+     ],
+     "size": 50
+    },
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "h",
+       "tag": "p",
+       "text": "Client Testimony...",
+       "href": ""
+      },
+      {
+       "t": "h",
+       "tag": "h3",
+       "text": "Some Reviews From New & Repeat Clients",
+       "href": ""
+      },
+      {
+       "t": "reviews",
+       "items": [
+        {
+         "name": "Niki Zuan 祖安",
+         "title": "Kualalumpur",
+         "content": "100% recommended service, fully satisfied with the service. Thank you for the new experience. will book again",
+         "rating": 5
+        },
+        {
+         "name": "Gayathri Gayu",
+         "title": "Kualalumpur",
+         "content": "very good services, thank you for the great pleasure.",
+         "rating": 4
+        },
+        {
+         "name": "Li Min 丽 敏",
+         "title": "Kualalumpur",
+         "content": "highly recommended, excellent services, specially that massage amazing. love it. Only i disappointed with the time frame",
+         "rating": 3
+        },
+        {
+         "name": "Ziti Hashima",
+         "title": "PJ",
+         "content": "Thank you for the good service. Will book again.",
+         "rating": 5
+        },
+        {
+         "name": "Nicole Smith",
+         "title": "Subang Jaya",
+         "content": "This is our fist time, We are couple, we book premium package, my wife and my self very satisfied with the service.",
+         "rating": 4.5
+        },
+        {
+         "name": "Nirmala Devi",
+         "title": "Bangsar",
+         "content": "Im was tired and stressed before attending this service, but really really now i feel good and rejuvenated. massage is excellent.",
+         "rating": 5
+        },
+        {
+         "name": "Christin Yeng",
+         "title": "Sunway",
+         "content": "Good service. I feel refresh, Thank yo so much",
+         "rating": 5
+        },
+        {
+         "name": "Adeline",
+         "title": "Puchong",
+         "content": "Im all over happy and satisfied with the service. But a bit late and take long time to finish the session. Next time be on time pls",
+         "rating": 2.5
+        },
+        {
+         "name": "Nurul Naim",
+         "title": "KL",
+         "content": "Good service. Tq ya",
+         "rating": 4
+        }
+       ]
+      }
+     ],
+     "size": 50
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "h",
+       "tag": "h4",
+       "text": "Why Me?",
+       "href": ""
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Why I'm the best service provider in Kualalumpur ?",
+       "href": ""
+      },
+      {
+       "t": "section",
+       "c": [
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "8+ Years Experience",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-hand-sparkles"
+          }
+         ],
+         "size": 33
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "100% Private & Safe",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-user-lock"
+          }
+         ],
+         "size": 33
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "Professionalism and Ethics",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-handshake"
+          }
+         ],
+         "size": 33
+        }
+       ]
+      },
+      {
+       "t": "section",
+       "c": [
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "A Trusted Male Massuer",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-user"
+          }
+         ],
+         "size": 33
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "Friendly & Respectful",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-user-friends"
+          }
+         ],
+         "size": 33
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "No hiding or agent fees",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-money-check-alt"
+          }
+         ],
+         "size": 33
+        }
+       ]
+      },
+      {
+       "t": "section",
+       "c": [
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "Unique Massage Techniques",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-leaf"
+          }
+         ],
+         "size": 33
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "Guaranteed Benefits",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-thumbs-up"
+          }
+         ],
+         "size": 33
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "Trusted Client Reviews",
+           "desc": "",
+           "href": "",
+           "icon": ""
+          }
+         ],
+         "size": 33
+        }
+       ]
+      }
+     ],
+     "size": 50
+    },
+    {
+     "t": "column",
+     "c": [
+      {
+       "src": "2023/08/happy-african-woman-in-resort-spa.jpg",
+       "alt": "",
+       "t": "img",
+       "href": "",
+       "caption": ""
+      }
+     ],
+     "size": 50
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "btn",
+       "text": "CHOOSE A PACKAGE",
+       "href": "popup:1625"
+      }
+     ],
+     "size": 100
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "h",
+       "tag": "h3",
+       "text": "How About Privacy & Etiquette",
+       "href": ""
+      },
+      {
+       "t": "h",
+       "tag": "h4",
+       "text": "Privacy Details",
+       "href": ""
+      },
+      {
+       "t": "html",
+       "html": "<ul><li>This a professional &amp; Genuine Service</li><li>The Session is Very Private &amp; 100%  Confidential</li><li>For Client's Comfortable We (The Masseur) Always Visit the Client's Place </li><li>The client's Data &amp; Details are Fully Secure &amp; Encrypted.</li><li>We are determined to keep your information private.</li><li>This website has trusted <strong>SSL &amp; Security </strong></li><li>All of the information and data we collect are protected against unauthorized access.</li></ul>"
+      },
+      {
+       "t": "h",
+       "tag": "h4",
+       "text": "Making Appointments",
+       "href": ""
+      },
+      {
+       "t": "html",
+       "html": "<ul><li>Services are primarily for ladies and couples aged 18+.</li><li>First-time clients, please explore the website and review all details to understand the sessions.</li><li>Additional charges may apply for travel, especially to locations far from the city center.</li><li>First-time bookings may require a deposit.</li></ul>"
+      },
+      {
+       "t": "h",
+       "tag": "h4",
+       "text": "Hygiene & Preparations",
+       "href": ""
+      },
+      {
+       "t": "html",
+       "html": "<ul><li>As a Massage/Tantra therapist, your well-being is my priority. To ensure the best care and experience for everyone, I kindly request take a shower / refresh before start the session.</li><li>Make sure no pubic hair on pubic reagion.</li><li>Make sure no body odor, specially mouth and private area for a better expereince</li></ul>"
+      },
+      {
+       "t": "h",
+       "tag": "h4",
+       "text": "Sessions & Timing",
+       "href": ""
+      },
+      {
+       "t": "html",
+       "html": "<ul><li>Tantra enhances sexual experiences, heals past traumas, relieves stress, and deepens connection, with a focus on improving intimacy. Book only if you're ready to explore this sexual intimacy journey.</li><li>Session durations are approximate and depend on how each client experiences and responds to the session. Our focus is on providing a personalized and satisfying experience tailored to your needs</li></ul>"
+      }
+     ],
+     "size": 50
+    },
+    {
+     "t": "column",
+     "c": [
+      {
+       "src": "2023/08/Body-Mind-Soul.png",
+       "alt": "",
+       "t": "img",
+       "href": "",
+       "caption": ""
+      },
+      {
+       "t": "progress",
+       "title": "",
+       "text": "Satisfied Clients",
+       "percent": 100
+      },
+      {
+       "t": "progress",
+       "title": "",
+       "text": "Privacy",
+       "percent": 100
+      },
+      {
+       "t": "progress",
+       "title": "",
+       "text": "Guaranteed",
+       "percent": 100
+      }
+     ],
+     "size": 50
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Benefits of Healing Massage ?",
+       "href": ""
+      },
+      {
+       "t": "h",
+       "tag": "h4",
+       "text": "This will help you...",
+       "href": ""
+      },
+      {
+       "t": "section",
+       "c": [
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "html",
+           "html": "<ul><li>Reduce stress &amp; depression</li><li>Relief From Tiredness </li><li>Improve sexual wellness</li><li>Release mental tensions</li><li>Improvement of health and vitality</li><li>Amend emotional balance</li><li>Enhance sleep</li><li>Improve libido &amp; drive</li></ul>"
+          }
+         ],
+         "size": 50
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "html",
+           "html": "<ul><li>Alleviation of blocked (or stuck) emotions</li><li>Clearing the mind</li><li>Raising confidence</li><li>Becoming self-aware</li><li>Revitalizing stagnant relationships</li><li>Healing of Psycho - Emotional Trauma</li><li>Blood circulation is improved</li></ul>"
+          }
+         ],
+         "size": 50
+        }
+       ]
+      }
+     ],
+     "size": 50
+    },
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "h",
+       "tag": "p",
+       "text": "Client Testimony...",
+       "href": ""
+      },
+      {
+       "t": "h",
+       "tag": "h3",
+       "text": "Some Reviews From New & Repeat Clients",
+       "href": ""
+      },
+      {
+       "t": "reviews",
+       "items": [
+        {
+         "name": "Niki Zuan 祖安",
+         "title": "Kualalumpur",
+         "content": "100% recommended service, fully satisfied with the service. Thank you for the new experience. will book again",
+         "rating": 5
+        },
+        {
+         "name": "Gayathri Gayu",
+         "title": "Kualalumpur",
+         "content": "very good services, thank you for the great pleasure.",
+         "rating": 4
+        },
+        {
+         "name": "Li Min 丽 敏",
+         "title": "Kualalumpur",
+         "content": "highly recommended, excellent services, specially that massage amazing. love it. Only i disappointed with the time frame",
+         "rating": 3
+        },
+        {
+         "name": "Ziti Hashima",
+         "title": "PJ",
+         "content": "Thank you for the good service. Will book again.",
+         "rating": 5
+        },
+        {
+         "name": "Nicole Smith",
+         "title": "Subang Jaya",
+         "content": "This is our fist time, We are couple, we book premium package, my wife and my self very satisfied with the service.",
+         "rating": 4.5
+        },
+        {
+         "name": "Nirmala Devi",
+         "title": "Bangsar",
+         "content": "Im was tired and stressed before attending this service, but really really now i feel good and rejuvenated. massage is excellent.",
+         "rating": 5
+        },
+        {
+         "name": "Christin Yeng",
+         "title": "Sunway",
+         "content": "Good service. I feel refresh, Thank yo so much",
+         "rating": 5
+        },
+        {
+         "name": "Adeline",
+         "title": "Puchong",
+         "content": "Im all over happy and satisfied with the service. But a bit late and take long time to finish the session. Next time be on time pls",
+         "rating": 2.5
+        },
+        {
+         "name": "Nurul Naim",
+         "title": "KL",
+         "content": "Good service. Tq ya",
+         "rating": 4
+        }
+       ]
+      }
+     ],
+     "size": 50
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "btn",
+       "text": "CHOOSE A PACKAGE",
+       "href": "popup:1625"
+      }
+     ],
+     "size": 100
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+---
+/** Generic page rendered from a WordPress/Elementor page export (src/data/pages/<slug>.json). */
+import Base from './Base.astro';
+import Blocks from '../components/Blocks.astro';
+import { uploadImage } from '../lib/images';
+import { prepare, findAll, type PageData } from '../lib/tree';
+import { PAGE_SEO } from '../data/seo';
+import { SITE } from '../config';
+
+interface Props { page: PageData; jsonLd?: Record<string, unknown>[] }
+const { page, jsonLd = [] } = Astro.props;
+const title = page.seoTitle || `${page.title} - ${SITE.name}`;
+const description = page.description || PAGE_SEO[page.slug]?.description || SITE.tagline;
+const tree = prepare(page.tree);
+// Some exported pages have no heading at all (e.g. /contact/, /packages/): give them an H1 from the page title.
+if (findAll(tree, 'h').length === 0) tree.unshift({ t: 'section', c: [{ t: 'column', c: [{ t: 'h', tag: 'h1', text: page.title, href: '' }] }] });
+---
+<Base title={title} description={description} jsonLd={jsonLd}
+  ogImage={page.ogImage ? uploadImage(page.ogImage) : undefined}
+  breadcrumbs={[{ name: 'Home', href: '/' }, { name: page.title, href: `/${page.slug}/` }]}>
+  <div class={`page page-${page.slug}`}>
+    <Blocks nodes={tree} />
+    <slot />
+  </div>
+</Base>

@@ -1,0 +1,11 @@
+---
+import Icon from './Icon.astro';
+import { LINKS } from '../config';
+interface Props { email?: boolean }
+const { email = true } = Astro.props;
+---
+<div class="contact-buttons">
+  <a class="btn btn-wa" href={LINKS.whatsapp} rel="noopener" target="_blank"><Icon name="whatsapp" size={20} /> WhatsApp</a>
+  <a class="btn btn-tg" href={LINKS.telegram} rel="noopener" target="_blank"><Icon name="telegram" size={20} /> Telegram</a>
+  {email && <a class="btn btn-ghost" href={LINKS.email}><Icon name="mail" size={20} /> Email</a>}
+</div>

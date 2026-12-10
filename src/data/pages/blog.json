@@ -1,0 +1,94 @@
+{
+ "slug": "blog",
+ "title": "Blog",
+ "seoTitle": "",
+ "description": "",
+ "date": "2024-04-14 14:00:24",
+ "modified": "2025-01-11 03:34:52",
+ "ogImage": null,
+ "tree": [
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Blog",
+       "href": ""
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Pamper Yourself At Home / Hotel Today",
+       "href": ""
+      },
+      {
+       "t": "posts"
+      }
+     ],
+     "size": 100
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "accordion",
+       "items": [
+        {
+         "title": "Who is the masseur?",
+         "html": "<p>I'm an expat, individual male masseur with 7 years experience with good skills.</p>"
+        },
+        {
+         "title": "Do you have female therapist?",
+         "html": "<p>This is my own work and passion, Hence, I don't have any staff.</p>"
+        },
+        {
+         "title": "I am planning to do my treatment at home, is it ok?",
+         "html": "<p>YES! I encourage you to do the session at your place (home/hotel). You need a quiet environment where you can dim the lights, two body towels, and a mattress with medium hardness placed either on the floor or a bed frame.</p><p>Healing sessions involve deep intuition in which you need to stay focused.</p><p>Don’t forget to freshen up yourself right before your appointment time.</p>"
+        },
+        {
+         "title": "Are there any extra charges for travelling to my place?",
+         "html": "<p>Unless you are far from city center or live in suburbs, there will be no extra charges.</p>"
+        },
+        {
+         "title": "Do you visit Hotel, Home or Office?",
+         "html": "<p>Yes, I visit your place</p>"
+        },
+        {
+         "title": "Do you do for couple?",
+         "html": "<p>Yes, do for couple treatment.</p>"
+        },
+        {
+         "title": "How to Book Session?",
+         "html": "<p>1. Choose a package from this website / Link</p><p>2. Automatically you will redirect to the masseur’s contact (Whatsapp )</p><p>3. Choose a date, time and place</p><p>4. Book your slot with a small advance payment</p>"
+        }
+       ]
+      }
+     ],
+     "size": 50
+    },
+    {
+     "t": "column",
+     "c": [
+      {
+       "src": "2023/08/energy-signature-massage-oils-featured-images.jpg",
+       "alt": "",
+       "t": "img",
+       "href": "",
+       "caption": ""
+      }
+     ],
+     "size": 50
+    }
+   ]
+  }
+ ]
+}

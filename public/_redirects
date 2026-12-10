@@ -1,0 +1,24 @@
+# 301 redirects from old WordPress URLs (Cloudflare Workers static assets format)
+/services-2/        /packages/  301
+/services-2         /packages/  301
+
+/account/           /           301
+/account            /           301
+/my-account/        /           301
+/my-account         /           301
+/memeber/           /           301
+/memeber            /           301
+/community/         /           301
+/community          /           301
+/community/*        /           301
+
+/category/*         /blog/      301
+/tag/*              /blog/      301
+/author/*           /blog/      301
+
+# MailPoet pages (subscription management / newsletter archive)
+/mailpoet_page/*    /           301
+/subscriptions/     /           301
+/subscriptions      /           301
+
+/couple             /couple/    301

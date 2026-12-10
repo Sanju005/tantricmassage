@@ -1,0 +1,116 @@
+{
+ "slug": "treatments",
+ "title": "Treatments",
+ "seoTitle": "",
+ "description": "",
+ "date": "2023-08-08 03:49:15",
+ "modified": "2024-11-06 02:59:55",
+ "ogImage": null,
+ "tree": [
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Fakes!",
+       "href": ""
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "How to find FAKES! To ensure you find a legitimate masseur and avoid potential scams",
+       "href": ""
+      }
+     ],
+     "size": 100
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "reviews",
+       "items": [
+        {
+         "name": "Review Their Website",
+         "title": "",
+         "content": "Review their portfolio, including professional websites, blogs, or social media presence. A genuine therapist often showcases their work and expertise through these platforms",
+         "rating": null
+        },
+        {
+         "name": "Quality Over Cost",
+         "title": "",
+         "content": "Prioritize quality over cost. Avoid opting for cheaper or free services, as they may compromise on professionalism and effectiveness",
+         "rating": null
+        },
+        {
+         "name": "Have a chat",
+         "title": "",
+         "content": "Engage in conversation with the masseurs. Inquire about their background, experiences, skills, and knowledge. A professional will be transparent and informative.",
+         "rating": null
+        },
+        {
+         "name": "Online Research!",
+         "title": "",
+         "content": "Conduct online research for reviews and testimonials. Feedback from others can provide valuable insights into the therapist's reputation and service quality",
+         "rating": null
+        },
+        {
+         "name": "Check Complaints",
+         "title": "",
+         "content": "Look out for any complaints or red flags. Identifying potential issues early can help you make informed decisions about choosing a massage therapist",
+         "rating": null
+        },
+        {
+         "name": "Ask About knowledge",
+         "title": "",
+         "content": "Inquire about their training and background in tantric practices. A professional therapist will be open about their qualifications and experience in this specialized field",
+         "rating": null
+        },
+        {
+         "name": "Ensure Your Boundaries!",
+         "title": "",
+         "content": "Ensure that they prioritize your comfort and boundaries throughout the session. A professional therapist will always respect your needs and preferences.",
+         "rating": null
+        },
+        {
+         "name": "Unrealistic Promises",
+         "title": "",
+         "content": "Steer clear of therapists who make unrealistic promises. Genuine professionals focus on realistic outcomes and prioritize your well-being",
+         "rating": null
+        }
+       ]
+      }
+     ],
+     "size": 50
+    },
+    {
+     "t": "column",
+     "c": [
+      {
+       "src": "2023/08/1-4.jpg",
+       "alt": "",
+       "t": "img",
+       "href": "",
+       "caption": ""
+      },
+      {
+       "t": "btn",
+       "text": "CHOOSE A PACKAGE",
+       "href": "popup:1625"
+      }
+     ],
+     "size": 50
+    }
+   ]
+  }
+ ]
+}

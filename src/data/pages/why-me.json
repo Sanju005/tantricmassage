@@ -1,0 +1,184 @@
+{
+ "slug": "why-me",
+ "title": "Why Me?",
+ "seoTitle": "",
+ "description": "",
+ "date": "2023-08-11 05:01:43",
+ "modified": "2024-11-06 02:20:05",
+ "ogImage": null,
+ "tree": [
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Why Me?",
+       "href": ""
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Why I'm the best service provider in Kualalumpur ?",
+       "href": ""
+      },
+      {
+       "t": "section",
+       "c": [
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "8+ Years Experience",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-hand-sparkles"
+          }
+         ],
+         "size": 33
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "100% Private & Safe",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-user-lock"
+          }
+         ],
+         "size": 33
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "Professionalism and Ethics",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-handshake"
+          }
+         ],
+         "size": 33
+        }
+       ]
+      },
+      {
+       "t": "section",
+       "c": [
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "A Trusted Male Massuer",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-user"
+          }
+         ],
+         "size": 33
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "Friendly & Respectful",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-user-friends"
+          }
+         ],
+         "size": 33
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "No hiding or agent fees",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-money-check-alt"
+          }
+         ],
+         "size": 33
+        }
+       ]
+      },
+      {
+       "t": "section",
+       "c": [
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "Unique Massage Techniques",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-leaf"
+          }
+         ],
+         "size": 33
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "Guaranteed Benefits",
+           "desc": "",
+           "href": "",
+           "icon": "fas fa-thumbs-up"
+          }
+         ],
+         "size": 33
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "iconbox",
+           "title": "Trusted Client Reviews",
+           "desc": "",
+           "href": "",
+           "icon": ""
+          }
+         ],
+         "size": 33
+        }
+       ]
+      }
+     ],
+     "size": 50
+    },
+    {
+     "t": "column",
+     "c": [
+      {
+       "src": "2023/08/happy-african-woman-in-resort-spa.jpg",
+       "alt": "",
+       "t": "img",
+       "href": "",
+       "caption": ""
+      },
+      {
+       "t": "btn",
+       "text": "CHOOSE A PACKAGE",
+       "href": "popup:1625"
+      }
+     ],
+     "size": 50
+    }
+   ]
+  }
+ ]
+}

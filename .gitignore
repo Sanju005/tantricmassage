@@ -1,0 +1,21 @@
+# WordPress export (source material, not part of the site)
+_import/
+
+# build output
+dist/
+.astro/
+.wrangler/
+
+# dependencies
+node_modules/
+
+# logs & env
+npm-debug.log*
+.env
+.env.*
+.dev.vars
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

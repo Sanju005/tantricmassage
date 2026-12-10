@@ -1,0 +1,196 @@
+{
+ "slug": "clients-review",
+ "title": "Client's Review",
+ "seoTitle": "",
+ "description": "",
+ "date": "2023-08-11 05:26:24",
+ "modified": "2024-11-06 01:56:26",
+ "ogImage": null,
+ "tree": [
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Client's Review",
+       "href": ""
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Some Reviews From New & Repeat Clients",
+       "href": ""
+      }
+     ],
+     "size": 100
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "reviews",
+       "items": [
+        {
+         "name": "Niki Zuan",
+         "title": "Kualalumpur",
+         "content": "100% recommended service, fully satisfied with the service. Thank you for the new experience. will book again",
+         "rating": 5
+        },
+        {
+         "name": "Gayathri Gayu",
+         "title": "Kualalumpur",
+         "content": "very good services, thank you for the great pleasure.",
+         "rating": 4
+        },
+        {
+         "name": "Roshini Nair",
+         "title": "Kualalumpur",
+         "content": "highly recommended, excellent services, specially that yon massage amazing. love it.",
+         "rating": 5
+        },
+        {
+         "name": "Ziti Hashima",
+         "title": "PJ",
+         "content": "Thank you for the good service. Will book again.",
+         "rating": 5
+        },
+        {
+         "name": "Nicole Smith",
+         "title": "Subang Jaya",
+         "content": "This is our fist time, We are couple, we book premium package, my wife and my self very satisfied with the service.",
+         "rating": 4.5
+        },
+        {
+         "name": "Nirmala Devi",
+         "title": "Bangsar",
+         "content": "Im was tired and stressed before attending this service, but really really now i feel good and rejuvenated. The yon massage is excellent.",
+         "rating": 5
+        },
+        {
+         "name": "Christin Yeng",
+         "title": "Sunway",
+         "content": "Good service. I feel refresh, Thank yo so much",
+         "rating": 5
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Write Review & Share Experience",
+       "href": ""
+      }
+     ],
+     "size": 100
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "form",
+       "name": "New Form",
+       "fields": [
+        {
+         "type": "text",
+         "label": "First Name",
+         "placeholder": "First Name",
+         "required": true,
+         "options": [],
+         "id": "name",
+         "width": "50"
+        },
+        {
+         "type": "text",
+         "label": "Last Name",
+         "placeholder": "Last Name",
+         "required": true,
+         "options": [],
+         "id": "field_b438fc9",
+         "width": "50"
+        },
+        {
+         "type": "tel",
+         "label": "Contact No.",
+         "placeholder": "Contact No.",
+         "required": true,
+         "options": [],
+         "id": "message",
+         "width": "60"
+        },
+        {
+         "type": "text",
+         "label": "Place",
+         "placeholder": "Place",
+         "required": true,
+         "options": [],
+         "id": "field_bdf7384",
+         "width": "40"
+        },
+        {
+         "type": "select",
+         "label": "Star",
+         "placeholder": "",
+         "required": false,
+         "options": [
+          "★★★★★★",
+          "★★★★",
+          "★★★",
+          "★★",
+          "★"
+         ],
+         "id": "field_10a3021",
+         "width": null
+        },
+        {
+         "type": "textarea",
+         "label": "Message",
+         "placeholder": "Share your experience",
+         "required": false,
+         "options": [],
+         "id": "field_a15f155",
+         "width": null
+        }
+       ],
+       "button": "write review",
+       "success": "The form was sent successfully.",
+       "redirect": ""
+      }
+     ],
+     "size": 50
+    },
+    {
+     "t": "column",
+     "c": [
+      {
+       "src": "2023/08/1-4.jpg",
+       "alt": "",
+       "t": "img",
+       "href": "",
+       "caption": ""
+      },
+      {
+       "t": "btn",
+       "text": "SEE PACKAGE & BOOK",
+       "href": "/packages/"
+      }
+     ],
+     "size": 50
+    }
+   ]
+  }
+ ]
+}

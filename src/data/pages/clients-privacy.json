@@ -1,0 +1,122 @@
+{
+ "slug": "clients-privacy",
+ "title": "Client's Privacy",
+ "seoTitle": "",
+ "description": "",
+ "date": "2023-08-11 05:08:41",
+ "modified": "2024-12-23 09:38:50",
+ "ogImage": null,
+ "tree": [
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Privacy & Etiquette",
+       "href": ""
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Read Before Choose a Package",
+       "href": ""
+      }
+     ],
+     "size": 100
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "section",
+       "c": [
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "h",
+           "tag": "h2",
+           "text": "Privacy Details",
+           "href": ""
+          },
+          {
+           "t": "html",
+           "html": "<ul><li>This a professional &amp; Genuine Service</li><li>The Session is Very Private &amp; 100%  Confidential</li><li>For Client's Comfortable We (The Masseur) Always Visit the Client's Place </li><li>The client's Data &amp; Details are Fully Secure &amp; Encrypted.</li><li>We are determined to keep your information private.</li><li>This website has trusted <strong>SSL &amp; Security </strong></li><li>All of the information and data we collect are protected against unauthorized access.</li></ul>"
+          },
+          {
+           "t": "h",
+           "tag": "h2",
+           "text": "Sessions & Timing",
+           "href": ""
+          },
+          {
+           "t": "html",
+           "html": "<ul><li>Tantra enhances sexual experiences, heals past traumas, relieves stress, and deepens connection, with a focus on improving intimacy. Book only if you're ready to explore this sexual intimacy journey.</li><li>Session durations are approximate and depend on how each client experiences and responds to the session. My focus is on providing a personalized and satisfying experience tailored to your needs</li></ul>"
+          }
+         ],
+         "size": 50
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "h",
+           "tag": "h2",
+           "text": "Making Appointments",
+           "href": ""
+          },
+          {
+           "t": "html",
+           "html": "<ul><li>Services are primarily for ladies and couples aged 18+.</li><li>First-time clients, please explore the website and review all details to understand the sessions.</li><li>Additional charges may apply for travel, especially to locations far from the city center.</li><li>First-time bookings may require a deposit.</li></ul>"
+          },
+          {
+           "t": "h",
+           "tag": "h2",
+           "text": "Hygiene & Preparations",
+           "href": ""
+          },
+          {
+           "t": "html",
+           "html": "<ul><li>As a Massage/Tantra therapist, your well-being is my priority. To ensure the best care and experience for everyone, I kindly request take a shower / refresh before start the session.</li><li>Make sure no pubic hair on pubic reagion.</li><li>Make sure no body odor, specially mouth and private area for a better expereince</li></ul>"
+          }
+         ],
+         "size": 50
+        }
+       ]
+      },
+      {
+       "t": "section",
+       "c": [
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "btn",
+           "text": "CHOOSE A PACKAGE",
+           "href": "popup:1625"
+          },
+          {
+           "t": "html",
+           "html": "<p>By clicking \"choose a package\", you are agreeing above privacy &amp; etiquette notes.</p>"
+          }
+         ],
+         "size": 100
+        }
+       ]
+      }
+     ],
+     "size": 100
+    }
+   ]
+  }
+ ]
+}

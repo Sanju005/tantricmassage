@@ -1,0 +1,49 @@
+{
+ "slug": "packages",
+ "title": "Packages",
+ "seoTitle": "",
+ "description": "",
+ "date": "2023-08-08 03:28:32",
+ "modified": "2024-11-06 02:05:01",
+ "ogImage": null,
+ "tree": [
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "btn",
+       "text": "LADIES PACKAGE",
+       "href": "/ladies/"
+      }
+     ],
+     "size": 33
+    },
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "btn",
+       "text": "COUPLES PACKAGE",
+       "href": "/couple/"
+      }
+     ],
+     "size": 33
+    },
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "btn",
+       "text": "Back to Home",
+       "href": "/"
+      }
+     ],
+     "size": 33
+    }
+   ]
+  }
+ ]
+}

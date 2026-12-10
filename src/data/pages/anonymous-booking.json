@@ -1,0 +1,135 @@
+{
+ "slug": "anonymous-booking",
+ "title": "ANONYMOUS BOOKING",
+ "seoTitle": "",
+ "description": "",
+ "date": "2025-03-17 03:05:47",
+ "modified": "2025-03-17 03:06:25",
+ "ogImage": null,
+ "tree": [
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Book Anonymously",
+       "href": ""
+      }
+     ],
+     "size": 100
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "html",
+       "html": "<p>I prioritize your privacy and discretion. Book anonymously via <strong>email or Telegram</strong>, without sharing personal details. After your request, I’ll review your needs and send a quotation before finalizing your appointment.</p>"
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "How It Works?",
+       "href": ""
+      },
+      {
+       "t": "iconbox",
+       "title": "Choose Your Package",
+       "desc": "<p>Explore our range of Tantric yoni massage sessions and select the one that best suits your needs.</p>",
+       "href": "",
+       "icon": "fas fa-spa"
+      },
+      {
+       "t": "iconbox",
+       "title": "Select Date & Time",
+       "desc": "<p>Pick a convenient slot from our availability calendar.</p>",
+       "href": "",
+       "icon": "far fa-calendar-alt"
+      },
+      {
+       "t": "iconbox",
+       "title": "Choose Location",
+       "desc": "<p>Pick a convenient location (Usually I visit outcall (Home / Hote / Airbnb / Office / etc ) in Kualalumpur and Klang Valley area.</p>",
+       "href": "",
+       "icon": "fas fa-map-marker-alt"
+      },
+      {
+       "t": "iconbox",
+       "title": "Receive Confirmation & Arrival Details",
+       "desc": "<p>After booking, you’ll receive a confirmation with directions and instructions.<br>Your appointment details remain confidential at all times.</p>",
+       "href": "",
+       "icon": "fas fa-door-open"
+      },
+      {
+       "t": "iconbox",
+       "title": "Get a quotation",
+       "desc": "<p>Payment can be made in advance or upon arrival, depending on your preference.</p>",
+       "href": "",
+       "icon": "fas fa-money-check-alt"
+      }
+     ],
+     "size": 50
+    },
+    {
+     "t": "column",
+     "c": [
+      {
+       "src": "2023/08/1-4.jpg",
+       "alt": "",
+       "t": "img",
+       "href": "",
+       "caption": ""
+      }
+     ],
+     "size": 50
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "section",
+       "c": [
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "btn",
+           "text": "E-mail Booking",
+           "href": "popup:1935"
+          }
+         ],
+         "size": 50
+        },
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "btn",
+           "text": "Telegram Booking",
+           "href": "https://t.me/+60164649008"
+          }
+         ],
+         "size": 50
+        }
+       ]
+      }
+     ],
+     "size": 100
+    }
+   ]
+  }
+ ]
+}

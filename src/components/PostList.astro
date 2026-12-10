@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { getPosts, postUrl, fmtDate } from '../lib/posts';
+interface Props { limit?: number }
+const { limit } = Astro.props;
+const posts = (await getPosts()).slice(0, limit ?? undefined);
+---
+<ul class="post-grid">
+  {posts.map((p) => (
+    <li class="card post-card">
+      <a href={postUrl(p.id)}>
+        {p.data.heroImage && <Image src={p.data.heroImage} alt={p.data.heroAlt} widths={[360, 640]} sizes="(min-width: 1000px) 340px, (min-width: 640px) 50vw, 100vw" loading="lazy" decoding="async" format="webp" quality={70} />}
+        <span class="post-card-body">
+          <time datetime={p.data.pubDate.toISOString()}>{fmtDate(p.data.pubDate)}</time>
+          <span class="post-card-title">{p.data.title}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

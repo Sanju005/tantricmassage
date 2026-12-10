@@ -1,0 +1,37 @@
+---
+/** Booking / quotation form (fields from the WordPress "Quote" form) -> Web3Forms. */
+import { WEB3FORMS_ACCESS_KEY, SITE } from '../config';
+interface Props { id?: string; title?: string }
+const { id = 'booking-form', title } = Astro.props;
+---
+<form class="form card" id={id} action="https://api.web3forms.com/submit" method="POST">
+  {title && <h3 class="form-title">{title}</h3>}
+  <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+  <input type="hidden" name="subject" value={`New booking request – ${SITE.name}`} />
+  <input type="hidden" name="from_name" value={SITE.name} />
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <fieldset>
+    <legend>Are you..? <span class="req" aria-hidden="true">*</span></legend>
+    <label class="choice"><input type="radio" name="Are you" value="I'm A Lady 👸" required /> I'm A Lady 👸</label>
+    <label class="choice"><input type="radio" name="Are you" value="We are Couple 👫" /> We are Couple 👫</label>
+  </fieldset>
+  <fieldset>
+    <legend>Which Package You Like to choose?</legend>
+    <label class="choice"><input type="radio" name="Package" value="Unlimited Package For Lady" /> Unlimited Package For Lady</label>
+    <label class="choice"><input type="radio" name="Package" value="Premium Package For Couple" /> Premium Package For Couple</label>
+  </fieldset>
+  <fieldset>
+    <legend>Where do you like to have the session?</legend>
+    {['Home', 'Hotel', 'Airbnb', 'Other'].map((o) => <label class="choice"><input type="radio" name="Session place" value={o} /> {o}</label>)}
+  </fieldset>
+  <label class="field"><span>Area / Location?</span>
+    <input type="text" name="Area / Location" placeholder="KL / PJ / Subang Jaya / Petaling Jaya / ETc" /></label>
+  <div class="field-row">
+    <label class="field"><span>Pick a date</span><input type="date" name="Date" /></label>
+    <label class="field"><span>Choose time slot</span><input type="time" name="Time" /></label>
+  </div>
+  <label class="field"><span>Type your correct email address for reciving the price &amp; detail <span class="req" aria-hidden="true">*</span></span>
+    <input type="email" name="email" required autocomplete="email" /></label>
+  <button class="btn btn-primary" type="submit">Get Quotation</button>
+</form>

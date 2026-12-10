@@ -1,0 +1,342 @@
+{
+ "slug": "ladies-package",
+ "title": "Ladies Package",
+ "seoTitle": "",
+ "description": "",
+ "date": "2023-08-10 01:35:08",
+ "modified": "2025-07-24 13:37:03",
+ "ogImage": null,
+ "tree": [
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Packages For Ladies",
+       "href": ""
+      }
+     ],
+     "size": 100
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "stars",
+       "rating": 5,
+       "title": "Popular Rate :"
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "UNLIMITED",
+       "href": ""
+      },
+      {
+       "t": "list",
+       "items": [
+        {
+         "text": "Highlights of the package",
+         "href": ""
+        },
+        {
+         "text": "Tantra",
+         "href": ""
+        },
+        {
+         "text": "Yoni",
+         "href": ""
+        },
+        {
+         "text": "Full Body",
+         "href": ""
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Includes...",
+       "href": ""
+      },
+      {
+       "t": "list",
+       "items": [
+        {
+         "text": "Relaxing Meditation",
+         "href": ""
+        },
+        {
+         "text": "Sensual Connection",
+         "href": ""
+        },
+        {
+         "text": "Full Body Massage",
+         "href": ""
+        },
+        {
+         "text": "Leg & Feet Massage",
+         "href": ""
+        },
+        {
+         "text": "Yoni Massage with yoni egg",
+         "href": ""
+        },
+        {
+         "text": "Upper Body, Lower Body Massage & More",
+         "href": ""
+        }
+       ]
+      },
+      {
+       "t": "html",
+       "html": "<p>In this package, some massage techniques are only for 18+. Please type your age and click the button \"SEE FULL PACKAGE\" to see the full detailed package</p>"
+      },
+      {
+       "t": "html",
+       "html": "<p>RM 480.00 RM 380.00</p>"
+      },
+      {
+       "t": "html",
+       "html": "<p>Approx 1.30hrs</p>"
+      },
+      {
+       "t": "form",
+       "name": "Day",
+       "fields": [
+        {
+         "type": "number",
+         "label": "",
+         "placeholder": "Type Your Age",
+         "required": true,
+         "options": [],
+         "id": "field_1fdf5af",
+         "width": ""
+        }
+       ],
+       "button": "SEE FULL PACKAGE",
+       "success": "",
+       "redirect": ""
+      }
+     ],
+     "size": 33
+    },
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "stars",
+       "rating": 4,
+       "title": "Popular Rate :"
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "EXTREME",
+       "href": ""
+      },
+      {
+       "t": "list",
+       "items": [
+        {
+         "text": "Highlights of the package",
+         "href": ""
+        },
+        {
+         "text": "Full Body",
+         "href": ""
+        },
+        {
+         "text": "Yoni",
+         "href": ""
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Includes...",
+       "href": ""
+      },
+      {
+       "t": "list",
+       "items": [
+        {
+         "text": "Complete Body Massage",
+         "href": ""
+        },
+        {
+         "text": "Leg & Feet Massage",
+         "href": ""
+        },
+        {
+         "text": "Upper Body, Lower Body Massage",
+         "href": ""
+        },
+        {
+         "text": "Yoni Massage",
+         "href": ""
+        }
+       ]
+      },
+      {
+       "t": "html",
+       "html": "<p>In this package, some massage techniques are only for 18+. Please type your age and click the button \"SEE FULL PACKAGE\" to see the full detailed package</p>"
+      },
+      {
+       "t": "html",
+       "html": "<p>RM 330.00 RM 290.00</p>"
+      },
+      {
+       "t": "html",
+       "html": "<p>Approx 1hrs</p>"
+      },
+      {
+       "t": "form",
+       "name": "Extreme",
+       "fields": [
+        {
+         "type": "number",
+         "label": "",
+         "placeholder": "Type Your Age",
+         "required": true,
+         "options": [],
+         "id": "field_1fdf5af",
+         "width": ""
+        }
+       ],
+       "button": "SEE FULL PACKAGE",
+       "success": "",
+       "redirect": ""
+      }
+     ],
+     "size": 33
+    },
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "stars",
+       "rating": 3,
+       "title": "Popular Rate :"
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "DAY PACKAGE",
+       "href": ""
+      },
+      {
+       "t": "list",
+       "items": [
+        {
+         "text": "Highlights of the package",
+         "href": ""
+        },
+        {
+         "text": "Tantra",
+         "href": ""
+        },
+        {
+         "text": "Yoni",
+         "href": ""
+        },
+        {
+         "text": "Full Body",
+         "href": ""
+        },
+        {
+         "text": "More Pleasure",
+         "href": ""
+        }
+       ]
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Includes...",
+       "href": ""
+      },
+      {
+       "t": "list",
+       "items": [
+        {
+         "text": "Relaxing Meditation",
+         "href": ""
+        },
+        {
+         "text": "Sensual Connection",
+         "href": ""
+        },
+        {
+         "text": "Complete Body Massage",
+         "href": ""
+        },
+        {
+         "text": "Leg & Feet Massage",
+         "href": ""
+        },
+        {
+         "text": "Yoni Massage with yoni egg",
+         "href": ""
+        },
+        {
+         "text": "Head Massage",
+         "href": ""
+        },
+        {
+         "text": "Arm & Shoulder Massage",
+         "href": ""
+        },
+        {
+         "text": "Upper Body, Lower Body Massage & More",
+         "href": ""
+        }
+       ]
+      },
+      {
+       "t": "html",
+       "html": "<p>In this package, some massage techniques are only for 18+. Please type your age and click the button \"SEE FULL PACKAGE\" to see the full detailed package</p>"
+      },
+      {
+       "t": "html",
+       "html": "<p>RM 580.00 RM 500.00</p>"
+      },
+      {
+       "t": "html",
+       "html": "<p>Approx 3-4hrs</p>"
+      },
+      {
+       "t": "form",
+       "name": "Unlimited",
+       "fields": [
+        {
+         "type": "number",
+         "label": "",
+         "placeholder": "Type Your Age",
+         "required": true,
+         "options": [],
+         "id": "field_1fdf5af",
+         "width": ""
+        }
+       ],
+       "button": "SEE FULL PACKAGE",
+       "success": "",
+       "redirect": ""
+      }
+     ],
+     "size": 33
+    }
+   ]
+  }
+ ]
+}

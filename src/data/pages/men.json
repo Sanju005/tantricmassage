@@ -1,0 +1,147 @@
+{
+ "slug": "men",
+ "title": "Men",
+ "seoTitle": "",
+ "description": "",
+ "date": "2024-04-08 09:29:53",
+ "modified": "2024-05-04 04:23:48",
+ "ogImage": null,
+ "tree": [
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Packages For Men",
+       "href": ""
+      },
+      {
+       "t": "html",
+       "html": "<p>⇣ Short by Popularity</p>"
+      }
+     ],
+     "size": 100
+    }
+   ]
+  },
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "stars",
+       "rating": 5,
+       "title": "Popular Rate :"
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "LINGAM",
+       "href": ""
+      },
+      {
+       "t": "list",
+       "items": [
+        {
+         "text": "Highlights of the package",
+         "href": ""
+        },
+        {
+         "text": "Tantric Meditation",
+         "href": ""
+        },
+        {
+         "text": "Lingam Massage",
+         "href": ""
+        },
+        {
+         "text": "Prostate Massage",
+         "href": ""
+        },
+        {
+         "text": "Full Body Sessions",
+         "href": ""
+        }
+       ]
+      },
+      {
+       "t": "html",
+       "html": "<p>In this package, some massage techniques are only for 18+. Click <strong>\"SEE FULL PACKAGE\"</strong> to see the full detailed package</p>"
+      },
+      {
+       "t": "html",
+       "html": "<p>RM 480.00 RM 400.00</p>"
+      },
+      {
+       "t": "html",
+       "html": "<p>Approx 1 - 1.30 hrs</p>"
+      },
+      {
+       "t": "btn",
+       "text": "SEE FULL PACKAGE",
+       "href": "popup:970"
+      }
+     ],
+     "size": 50
+    },
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "stars",
+       "rating": 3,
+       "title": "Popular Rate :"
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "BASIC",
+       "href": ""
+      },
+      {
+       "t": "list",
+       "items": [
+        {
+         "text": "Highlights of the package",
+         "href": ""
+        },
+        {
+         "text": "Tantric Meditation",
+         "href": ""
+        },
+        {
+         "text": "Lingam Massage",
+         "href": ""
+        }
+       ]
+      },
+      {
+       "t": "html",
+       "html": "<p>In this package, some massage techniques are only for 18+. Click <strong>\"SEE FULL PACKAGE\"</strong> to see the full detailed package</p>"
+      },
+      {
+       "t": "html",
+       "html": "<p>RM 380.00 RM 300.00</p>"
+      },
+      {
+       "t": "html",
+       "html": "<p>Approx 1 hrs</p>"
+      },
+      {
+       "t": "btn",
+       "text": "SEE FULL PACKAGE",
+       "href": "popup:977"
+      }
+     ],
+     "size": 50
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+ "slug": "faq",
+ "title": "FAQ",
+ "seoTitle": "",
+ "description": "",
+ "date": "2023-08-21 13:55:28",
+ "modified": "2024-11-06 03:02:05",
+ "ogImage": null,
+ "tree": [
+  {
+   "t": "section",
+   "c": [
+    {
+     "t": "column",
+     "c": [
+      {
+       "t": "anchor",
+       "id": "faq"
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Client's Questions",
+       "href": ""
+      },
+      {
+       "t": "h",
+       "tag": "h2",
+       "text": "Some Frequently Asked Quiz From My Clients...",
+       "href": ""
+      },
+      {
+       "t": "counter",
+       "title": "Online Now",
+       "number": 23,
+       "suffix": "",
+       "prefix": ""
+      },
+      {
+       "t": "section",
+       "c": [
+        {
+         "t": "column",
+         "c": [
+          {
+           "t": "reviews",
+           "items": [
+            {
+             "name": "Vanisha Shree",
+             "title": "Do you Have Female Therapist?",
+             "content": "This is my own work and passion, Hence, I don't have any staff. Im a male masseur",
+             "rating": null
+            },
+            {
+             "name": "Ng Wei",
+             "title": "Whos is the masseur?",
+             "content": "I'm an expat and individual private male masseur.",
+             "rating": null
+            },
+            {
+             "name": "Imma Lina",
+             "title": "Can you come my place?",
+             "content": "Yes, I visit out-call ( Home / Hotel / Airbnb)",
+             "rating": null
+            },
+            {
+             "name": "Linda Merle",
+             "title": "Hi, Do I need any preparation?",
+             "content": "Yes, for a better massage experience freshen up yourself and should be shaved or waxed pubic hair.",
+             "rating": null
+            },
+            {
+             "name": "Nazir Kamaruddin",
+             "title": "Can do for couple?",
+             "content": "Yes, I do for ladies & couples only. You can check the packages on my website.",
+             "rating": null
+            },
+            {
+             "name": "Darshini veera",
+             "title": "Any extra charges for coming my place?",
+             "content": "Within the KL area there are no charges, Out of KL city it will small charges",
+             "rating": null
+            },
+            {
+             "name": "Angel Boo",
+             "title": "How to book a session with you?",
+             "content": "You can choose a package from the website, and you will redirect to the masseur's WhatsApp, there you can book a date",
+             "rating": null
+            },
+            {
+             "name": "Elisha Razul",
+             "title": "Do you need any advance payment?",
+             "content": "If you are a new customer i will require a small deposit to book the session. Balance payment after the session",
+             "rating": null
+            }
+           ]
+          }
+         ],
+         "size": 100
+        }
+       ]
+      }
+     ],
+     "size": 100
+    }
+   ]
+  }
+ ]
+}

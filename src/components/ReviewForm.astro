@@ -1,0 +1,24 @@
+---
+/** "Write Review & Share Experience" form (fields from WordPress) -> Web3Forms. */
+import { WEB3FORMS_ACCESS_KEY, SITE } from '../config';
+---
+<form class="form card" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+  <input type="hidden" name="subject" value={`New client review – ${SITE.name}`} />
+  <input type="hidden" name="from_name" value={SITE.name} />
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <div class="field-row">
+    <label class="field"><span>First Name <span class="req" aria-hidden="true">*</span></span><input type="text" name="First Name" placeholder="First Name" required autocomplete="given-name" /></label>
+    <label class="field"><span>Last Name <span class="req" aria-hidden="true">*</span></span><input type="text" name="Last Name" placeholder="Last Name" required autocomplete="family-name" /></label>
+  </div>
+  <div class="field-row">
+    <label class="field"><span>Contact No. <span class="req" aria-hidden="true">*</span></span><input type="tel" name="Contact No." placeholder="Contact No." required autocomplete="tel" /></label>
+    <label class="field"><span>Place <span class="req" aria-hidden="true">*</span></span><input type="text" name="Place" placeholder="Place" required /></label>
+  </div>
+  <label class="field"><span>Star</span>
+    <select name="Star">
+      <option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option>
+    </select></label>
+  <label class="field"><span>Message</span><textarea name="Message" rows="4" placeholder="Share your experience"></textarea></label>
+  <button class="btn btn-primary" type="submit">write review</button>
+</form>
