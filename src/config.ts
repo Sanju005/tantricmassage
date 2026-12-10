@@ -47,7 +47,5 @@ export const FOOTER_EXTRA = [
   { label: 'Packages', href: '/packages/' },
   { label: 'Ladies', href: '/ladies/' },
   { label: 'Couple', href: '/couple/' },
-  { label: 'Men', href: '/men/' },
   { label: 'Gallery', href: '/gallery/' },
-  { label: 'Anonymous Booking', href: '/anonymous-booking/' },
 ];
