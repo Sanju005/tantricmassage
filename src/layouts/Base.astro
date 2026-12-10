@@ -114,6 +114,20 @@ const path = Astro.url.pathname;
       var b = document.querySelector('.nav-toggle'), n = document.getElementById('site-nav');
       b.addEventListener('click', function () { var o = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', String(!o)); n.classList.toggle('open', !o); });
     })();
+    // pagination dots for swipeable rows ([data-dots])
+    document.querySelectorAll('[data-dots]').forEach(function (s) {
+      var kids = s.children.length; if (kids < 2) return;
+      var d = document.createElement('div'); d.className = 'dots dots-' + s.getAttribute('data-dots'); d.setAttribute('aria-hidden', 'true');
+      for (var k = 0; k < kids; k++) d.appendChild(document.createElement('span'));
+      s.after(d);
+      var set = function () {
+        var max = s.scrollWidth - s.clientWidth;
+        d.style.display = max > 2 ? '' : 'none';
+        var i = max > 0 ? Math.round(s.scrollLeft / max * (kids - 1)) : 0;
+        for (var j = 0; j < kids; j++) d.children[j].className = j === i ? 'on' : '';
+      };
+      s.addEventListener('scroll', set, { passive: true }); addEventListener('resize', set); set();
+    });
   </script>
 </body>
 </html>

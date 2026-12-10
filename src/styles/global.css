@@ -338,7 +338,7 @@ hr { border: 0; border-top: 1px dashed var(--rose); margin: 2rem 0; }
 /* ---------- Mobile hero & stats (match original mobile layout) ---------- */
 .nav-toggle { color: var(--band); background: #ecdcdc; }
 .hero-strip { gap: 10px; grid-auto-columns: calc(50% - 5px); }
-@media (min-width: 768px) { .hero-strip { gap: 0; grid-auto-columns: 25%; } .dots { display: none; } }
+@media (min-width: 768px) { .hero-strip { gap: 0; grid-auto-columns: 25%; } }
 .dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
 .dots span { width: 7px; height: 7px; border-radius: 50%; background: #c9c9c9; }
 .dots span.on { background: #000; }
@@ -356,3 +356,26 @@ hr { border: 0; border-top: 1px dashed var(--rose); margin: 2rem 0; }
   .stat-num { font-size: 1.15rem; line-height: 1.5; }
   .stat-title { font-size: 10px; line-height: 1.3; }
 }
+
+/* ---------- Client's Questions (title + online count left, illustration right, 2 cards per view) ---------- */
+.qa-head { display: grid; grid-template-columns: 42% 58%; align-items: start; margin-bottom: 10px; }
+.qa-head .online-now { margin: 6px 0 0 24px; }
+.qa-anim { aspect-ratio: 16 / 9; margin-top: 4px; }
+.qa-anim img, .qa-anim svg { width: 100%; height: 100%; }
+@media (min-width: 768px) { .qa-head { grid-template-columns: 1fr 1fr; } .qa-anim { max-width: 460px; justify-self: end; width: 100%; } }
+.slider-qa { grid-auto-columns: calc(50% - 6px); gap: 12px; }
+@media (min-width: 768px) { .slider-qa { grid-auto-columns: calc(33.333% - 8px); } }
+.slider-qa .rcard { font-size: 14px; min-height: 170px; }
+.slider-qa .rq { font-size: 14px; padding-right: 18px; }
+.dots-red span { background: #f00; }
+.dots-red span.on { background: #f3b8b8; }
+.dots-dark span.on { background: #000; }
+@media (min-width: 768px) { .dots-dark { display: none !important; } }
+.qa-head { grid-template-columns: 36% 64%; }
+.qa-head .title { grid-column: 1 / -1; position: relative; z-index: 1; }
+.qa-head .online-now { margin: 4px 0 0 18px; align-self: start; }
+.qa-head .qa-anim { margin-top: -26px; }
+@media (min-width: 768px) { .qa-head { grid-template-columns: 1fr 1fr; } .qa-head .qa-anim { margin-top: -40px; } }
+.slider-qa .rcard header { gap: 0; }
+.slider-qa .rcard p { line-height: 1.5; }
+.slider-qa .rq { line-height: 1.35; }

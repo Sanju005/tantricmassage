@@ -76,21 +76,12 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
       <p class="hero-welcome">{hero[0].text}</p>
       <h1 class="hero-title">{hero[1].text}</h1>
       <p class="hero-sub">{hero[2].text}</p>
-      <div class="hero-strip" id="hero-strip">
+      <div class="hero-strip" data-dots="dark">
         {hero[3].images.map((im: any, i: number) => (
           <Img src={im.src} alt={im.alt} eager={i < 2} class="hero-img" sizes="(min-width: 768px) 280px, 50vw" />
         ))}
       </div>
-      <div class="dots" aria-hidden="true">{hero[3].images.map((_: any, i: number) => <span class={i === 0 ? 'on' : undefined}></span>)}</div>
-      <script is:inline>
-        (function () {
-          var s = document.getElementById('hero-strip'), d = s.nextElementSibling.children;
-          s.addEventListener('scroll', function () {
-            var i = Math.round(s.scrollLeft / (s.scrollWidth - s.clientWidth || 1) * (d.length - 1));
-            for (var k = 0; k < d.length; k++) d[k].className = k === i ? 'on' : '';
-          }, { passive: true });
-        })();
-      </script>
+
     </div>
   </section>
 
@@ -113,9 +104,14 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   <section class="sec-tight" id="faq">
     <div class="wrap">
       <p class="btn-wrap center"><a class="btn btn-primary btn-lg" href="/packages/"><Icon name="arrow-right" size={20} /> {C(2)[0].text}</a></p>
-      <h2 class="title">{faqHead.text}</h2>
-      <div class="online-now"><strong>{online.number}</strong><span>{online.title}</span></div>
-      <div class="slider">
+      <div class="qa-head">
+        <h2 class="title">{faqHead.text}</h2>
+        <div class="online-now"><strong>{online.number}</strong><span>{online.title}</span></div>
+        <div class="qa-anim" id="qa-anim" data-src="/media/client-questions.json">
+          <img src="/media/client-questions.webp" width="640" height="360" alt="" loading="lazy" decoding="async" />
+        </div>
+      </div>
+      <div class="slider slider-qa" data-dots="red">
         {faq.map((q: any) => (
           <article class="rcard"><header><span class="rname">{q.name}</span><strong class="rq">{q.title}</strong><span class="rok"><Icon name="check-circle" size={16} /></span></header><p>{q.content}</p></article>
         ))}
@@ -312,3 +308,21 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
 
   </div>
 </Base>
+
+<script>
+  // Client's Questions animation: load the Lottie player only when the section is visible.
+  const box = document.getElementById('qa-anim');
+  if (box && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(async (entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      const [{ default: lottie }, data] = await Promise.all([
+        import('lottie-web/build/player/lottie_light'),
+        fetch(box.dataset.src!).then((r) => r.json()),
+      ]);
+      const anim = lottie.loadAnimation({ container: box, renderer: 'svg', loop: true, autoplay: true, animationData: data });
+      anim.addEventListener('DOMLoaded', () => box.querySelector('img')?.remove());
+    }, { rootMargin: '200px' });
+    io.observe(box);
+  }
+</script>
