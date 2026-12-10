@@ -26,13 +26,38 @@ function reviewKind(items: any[]) {
 }
 const popupTree = (id: string) => prepare(getPopup(id)?.tree ?? [], { h1: false });
 const colsOf = (n: Node) => (n.c || []).filter((k) => k.t === 'column').length;
+/** popup id of a "SEE FULL PACKAGE" button / package-details node, else null */
+const pkgPopupId = (n: Node): string | null => {
+  if (n.t === 'package-details') return n.popup;
+  if (n.t === 'btn' && n.href?.startsWith('popup:') && PACKAGE_POPUPS.has(n.href.slice(6))) return n.href.slice(6);
+  return null;
+};
+const hasPkg = (n: Node): boolean => !!pkgPopupId(n) || (n.c || []).some(hasPkg);
+/** a section whose columns are all package cards → swipeable row */
+const isPkgRow = (n: Node) => colsOf(n) > 1 && (n.c || []).filter((k) => k.t === 'column').every(hasPkg);
 ---
 {nodes.map((n) => {
+  const pkgId = inPopup ? null : pkgPopupId(n);
+  if (pkgId) {
+    const label = n.t === 'btn' ? n.text : 'SEE FULL PACKAGE';
+    const name = getPopup(pkgId)?.title ?? 'Package';
+    return <div class="pkg-more">
+      <button type="button" class="btn btn-primary" commandfor={`pkg-${pkgId}`} command="show-modal" aria-haspopup="dialog">{label}</button>
+      <dialog id={`pkg-${pkgId}`} class="pkg-dlg" aria-label={`${name} package details`} data-pkg={name.toUpperCase()}>
+        <div class="pkg-dlg-in">
+          <form method="dialog" class="pkg-x-form"><button class="pkg-x" aria-label="Close"><Icon name="close" size={20} /></button></form>
+          <div class="pkg-sheet"><Astro.self nodes={popupTree(pkgId)} depth={1} inPopup /></div>
+        </div>
+      </dialog>
+    </div>;
+  }
   switch (n.t) {
     case 'section':
     case 'container': {
       const cols = colsOf(n);
-      const inner = cols > 1
+      const inner = cols > 1 && !inPopup && isPkgRow(n)
+        ? <div class="pkg-row" data-dots="red"><Astro.self nodes={n.c!} depth={depth + 1} inPopup={inPopup} /></div>
+        : cols > 1
         ? <div class={`cols cols-${Math.min(cols, 4)}`}><Astro.self nodes={n.c!} depth={depth + 1} inPopup={inPopup} /></div>
         : <Astro.self nodes={n.c!} depth={depth + 1} inPopup={inPopup} />;
       return depth === 0
@@ -62,8 +87,6 @@ const colsOf = (n: Node) => (n.c || []).filter((k) => k.t === 'column').length;
     case 'btn': {
       if (n.href?.startsWith('popup:')) {
         const id = n.href.slice(6);
-        if (PACKAGE_POPUPS.has(id) && !inPopup)
-          return <details class="pkg-more"><summary class="btn btn-primary">{n.text}</summary><div class="pkg-sheet"><Astro.self nodes={popupTree(id)} depth={1} inPopup /></div></details>;
         if (id === QUOTE_POPUP)
           return <details class="pkg-more"><summary class="btn btn-primary">WhatsApp Booking</summary><BookingForm id="booking-form" /></details>;
       }
@@ -105,8 +128,6 @@ const colsOf = (n: Node) => (n.c || []).filter((k) => k.t === 'column').length;
       return <p class="rating">{n.title && <span>{n.title} </span>}<Stars rating={n.rating} /></p>;
     case 'accordion':
       return <div class="qa">{n.items.map((i: any) => <details class="qa-item"><summary>{i.title}</summary><div class="prose" set:html={i.html} /></details>)}</div>;
-    case 'package-details':
-      return <details class="pkg-more"><summary class="btn btn-primary">SEE FULL PACKAGE</summary><div class="pkg-sheet"><Astro.self nodes={popupTree(n.popup)} depth={1} inPopup /></div></details>;
     case 'form': {
       if (n.redirect === '/gallery' || n.redirect === '/gallery/') return <p class="btn-wrap"><a class="btn btn-primary" href="/gallery/">{n.button}</a></p>;
       if (n.fields?.some((f: any) => f.label === 'First Name')) return null; // review form removed

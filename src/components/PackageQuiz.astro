@@ -1,21 +1,14 @@
 ---
 /**
  * "See massage packages" quiz: opens from the floating button (and any [data-quiz] link).
- * Steps: who → place → duration → notice → loading → matching packages with WhatsApp booking.
+ * Steps: who → place → duration → notice → loading → the Ladies or Couple package page,
+ * with the answers in the URL (?who=&place=&dur=) so the booking messages there are pre-filled.
  * Without JS the floating button is a plain link to /packages/.
  */
 import Icon from './Icon.astro';
-import Stars from './Stars.astro';
-import { LINKS } from '../config';
-import { audiencePackages, type PackageInfo } from '../lib/packages';
-
-const groups: { who: 'lady' | 'couple'; list: PackageInfo[] }[] = [
-  { who: 'lady', list: audiencePackages('lady') },
-  { who: 'couple', list: audiencePackages('couple') },
-];
 const DURATIONS = ['1 hr', '1.30 hrs', '2 hrs', '2.30 hrs', '3 hrs'];
 ---
-<dialog id="pkg-quiz" class="quiz" aria-labelledby="quiz-q1" data-wa={LINKS.waBase}>
+<dialog id="pkg-quiz" class="quiz" aria-labelledby="quiz-q1">
   <div class="quiz-in">
   <form method="dialog" class="quiz-x-form"><button class="quiz-x" aria-label="Close"><Icon name="close" size={20} /></button></form>
 
@@ -56,30 +49,6 @@ const DURATIONS = ['1 hr', '1.30 hrs', '2 hrs', '2.30 hrs', '3 hrs'];
     <p class="quiz-load-msg">Checking your preferences…</p>
   </section>
 
-  <section class="quiz-step" data-step="result" hidden>
-    <p class="quiz-q">Packages for you 💖</p>
-    <p class="quiz-summary"></p>
-    {groups.map((g) => (
-      <div class="quiz-pkgs" data-who={g.who}>
-        {g.list.map((p) => (
-          <article class="quiz-pkg" data-name={p.name} data-min={p.min} data-max={p.max}>
-            <p class="quiz-badge" hidden>⭐ Best match for your time</p>
-            <h3>{p.name} <small>Package</small></h3>
-            <Stars rating={p.rating} />
-            <p class="quiz-price">{p.normal && <del>{p.normal}</del>} <strong>{p.promo}</strong></p>
-            <p class="quiz-period"><Icon name="clock" size={16} /> {p.period}</p>
-            <ul class="quiz-hl">{p.highlights.map((h) => <li>{h}</li>)}</ul>
-            <div class="quiz-cta">
-              <a class="btn btn-wa quiz-wa" href={LINKS.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> Book With WhatsApp</a>
-              <a class="btn btn-tg" href={LINKS.telegram} target="_blank" rel="noopener"><Icon name="telegram" size={18} /> Telegram</a>
-            </div>
-            <a class="quiz-more" href={p.page}>See full package details »</a>
-          </article>
-        ))}
-      </div>
-    ))}
-    <button type="button" class="quiz-restart">↺ Start again</button>
-  </section>
 
   <p class="quiz-err" role="alert" hidden></p>
   <div class="quiz-nav">
@@ -93,7 +62,7 @@ const DURATIONS = ['1 hr', '1.30 hrs', '2 hrs', '2.30 hrs', '3 hrs'];
   (function () {
     var dlg = document.getElementById('pkg-quiz');
     if (!dlg || typeof dlg.showModal !== 'function') return; // old browsers keep the plain /packages/ link
-    var steps = ['1', '2', '3', '4', 'load', 'result'], pct = [20, 40, 60, 80, 90, 100];
+    var steps = ['1', '2', '3', '4', 'load'], pct = [20, 40, 60, 80, 90];
     var cur = 0, timers = [];
     var q = function (s) { return dlg.querySelector(s); };
     var bar = q('.quiz-bar span'), barTxt = q('.quiz-bar b'), next = q('.quiz-next'), back = q('.quiz-back'), err = q('.quiz-err');
@@ -114,33 +83,18 @@ const DURATIONS = ['1 hr', '1.30 hrs', '2 hrs', '2.30 hrs', '3 hrs'];
     }
     function fail(msg) { err.textContent = msg; err.hidden = false; }
 
-    function results() {
-      var who = val('q-who'), hrs = 1 + range.value * 0.5;
-      dlg.querySelectorAll('.quiz-pkgs').forEach(function (g) { g.hidden = g.getAttribute('data-who') !== who; });
-      var group = dlg.querySelector('.quiz-pkgs[data-who="' + who + '"]');
-      var cards = [].slice.call(group.children);
-      var dist = function (c) { var a = +c.getAttribute('data-min'), b = +c.getAttribute('data-max'); return hrs < a ? a - hrs : hrs > b ? hrs - b : 0; };
-      cards.sort(function (a, b) { return dist(a) - dist(b); });
-      var best = dist(cards[0]);
-      cards.forEach(function (c) {
-        group.appendChild(c);
-        c.querySelector('.quiz-badge').hidden = dist(c) !== best;
-        c.classList.toggle('is-best', dist(c) === best);
-        var msg = 'Hi 🙂..I would like to book the ' + c.getAttribute('data-name') + ' package.' +
-          '\n• I am: ' + (who === 'lady' ? 'A Lady' : 'A Couple') +
-          '\n• Place: ' + val('q-place') +
-          '\n• Duration: ' + labels[range.value];
-        c.querySelector('.quiz-wa').href = dlg.getAttribute('data-wa') + '?text=' + encodeURIComponent(msg);
-      });
-      q('.quiz-summary').textContent = (who === 'lady' ? 'Lady' : 'Couple') + ' · ' + val('q-place') + ' · ' + labels[range.value];
-    }
 
     function load() {
       show(4);
       var msgs = ['Checking your preferences…', 'Matching your session time…', 'Preparing your packages…'];
       var el = q('.quiz-load-msg'), step = reduce ? 250 : 800;
       msgs.forEach(function (m, k) { timers.push(setTimeout(function () { el.textContent = m; }, k * step)); });
-      timers.push(setTimeout(function () { results(); show(5); }, msgs.length * step));
+      timers.push(setTimeout(function () {
+        setBar(100);
+        var who = val('q-who');
+        location.href = (who === 'couple' ? '/couple/' : '/ladies/') + '?who=' + who +
+          '&place=' + encodeURIComponent(val('q-place')) + '&dur=' + encodeURIComponent(labels[range.value]);
+      }, msgs.length * step));
     }
 
     next.addEventListener('click', function () {
@@ -150,11 +104,11 @@ const DURATIONS = ['1 hr', '1.30 hrs', '2 hrs', '2.30 hrs', '3 hrs'];
       show(cur + 1);
     });
     back.addEventListener('click', function () { if (cur > 0) show(cur - 1); });
-    q('.quiz-restart').addEventListener('click', function () { show(0); });
     dlg.addEventListener('change', function () { err.hidden = true; });
     range.addEventListener('input', function () { out.textContent = labels[range.value]; range.setAttribute('aria-valuetext', labels[range.value]); });
 
     function open(e) { e.preventDefault(); timers.forEach(clearTimeout); timers = []; show(cur === 4 ? 3 : cur); dlg.showModal(); document.documentElement.classList.add('quiz-open'); }
+    addEventListener('pageshow', function (e) { if (e.persisted && dlg.open) { timers.forEach(clearTimeout); dlg.close(); show(3); } }); // back button from the package page
     dlg.addEventListener('close', function () { document.documentElement.classList.remove('quiz-open'); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); }); // click on backdrop
     document.querySelectorAll('.float-pkg, [data-quiz]').forEach(function (a) { a.addEventListener('click', open); });
