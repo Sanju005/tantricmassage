@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import { getPosts, postUrl } from '../lib/posts';
-interface Props { limit?: number }
-const { limit } = Astro.props;
+interface Props { limit?: number; slider?: boolean }
+const { limit, slider = false } = Astro.props;
 const posts = (await getPosts()).slice(0, limit ?? undefined);
 ---
-<ul class="post-grid">
+<ul class={slider ? 'post-grid post-slider' : 'post-grid'} data-dots={slider ? 'red' : undefined}>
   {posts.map((p) => (
     <li class="card post-card">
       <a href={postUrl(p.id)}>

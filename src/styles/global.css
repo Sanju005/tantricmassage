@@ -473,3 +473,9 @@ body.no-float { padding-bottom: 0; }
 .pkg-dlg .pkg-sheet h3.sub { color: var(--pink) !important; font: 700 1.2rem/1.25 var(--sans) !important; margin: .15em 0 .3em; }
 .pkg-dlg .pkg-sheet .group > .cols-2:has(.btn) { grid-template-columns: 1fr; justify-content: stretch; gap: 10px; margin-top: 10px; }
 .pkg-dlg .pkg-sheet .btn { width: 100%; }
+
+/* home "News & Informations": swipeable post cards */
+.post-slider { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.post-slider::-webkit-scrollbar { display: none; }
+.post-slider > li { flex: 0 0 min(82%, 340px); scroll-snap-align: start; }
+@media (min-width: 1000px) { .post-slider > li { flex-basis: calc((100% - 32px) / 3); } }
