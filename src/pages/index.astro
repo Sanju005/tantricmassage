@@ -39,6 +39,7 @@ const moms = { h: C(18)[0], sub: C(18)[1], items: [C(19, 0), C(19, 1)].flatMap((
 const reviews = { kicker: C(20)[1], h: C(20)[2], items: C(20)[3].items };
 const news = C(22)[1];
 
+const STAT_ICON: Record<string, string> = { 'fas fa-hands': 'hands-solid', 'fas fa-bookmark': 'bookmark-solid', 'fas fa-leaf': 'leaf-solid', 'fas fa-lock': 'lock-solid' };
 const anchorFix = (h: string) => (h === '#review' ? '#faq' : h);
 /** Image captions from the WordPress media library (shown under the program carousels). */
 const CAPTIONS: Record<string, string> = {
@@ -75,11 +76,21 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
       <p class="hero-welcome">{hero[0].text}</p>
       <h1 class="hero-title">{hero[1].text}</h1>
       <p class="hero-sub">{hero[2].text}</p>
-      <div class="hero-strip">
+      <div class="hero-strip" id="hero-strip">
         {hero[3].images.map((im: any, i: number) => (
-          <Img src={im.src} alt={im.alt} eager={i === 0} class="hero-img" sizes="(min-width: 1000px) 260px, 80vw" />
+          <Img src={im.src} alt={im.alt} eager={i < 2} class="hero-img" sizes="(min-width: 768px) 280px, 50vw" />
         ))}
       </div>
+      <div class="dots" aria-hidden="true">{hero[3].images.map((_: any, i: number) => <span class={i === 0 ? 'on' : undefined}></span>)}</div>
+      <script is:inline>
+        (function () {
+          var s = document.getElementById('hero-strip'), d = s.nextElementSibling.children;
+          s.addEventListener('scroll', function () {
+            var i = Math.round(s.scrollLeft / (s.scrollWidth - s.clientWidth || 1) * (d.length - 1));
+            for (var k = 0; k < d.length; k++) d[k].className = k === i ? 'on' : '';
+          }, { passive: true });
+        })();
+      </script>
     </div>
   </section>
 
@@ -88,9 +99,9 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
     <div class="wrap stats">
       {stats.map((s: any) => (
         <div class="stat-box">
-          <span class="stat-icon"><Icon name={s.icon} size={34} /></span>
+          <span class="stat-icon"><Icon name={STAT_ICON[s.icon] ?? s.icon} size={34} /></span>
           <span class="stat-label">{s.label}</span>
-          <strong class="stat-num">{s.number ?? 100}{s.suffix}</strong>
+          <strong class="stat-num">{(s.number ?? 100).toLocaleString('en-US')}{s.suffix}</strong>
           <span class="stat-title">{s.title}</span>
         </div>
       ))}
