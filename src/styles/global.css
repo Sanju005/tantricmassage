@@ -447,3 +447,26 @@ html.quiz-open { overflow: hidden; }
 html:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .pkg-dlg[open] { animation: none; } }
 body.no-float { padding-bottom: 0; }
+
+/* full package pop-up: dark theme like the original site */
+.pkg-dlg { background: var(--brown); color: #fff; border: 1px solid #000; }
+.pkg-dlg .pkg-sheet { background: transparent; color: #fff; padding: 6px 16px 18px; font-family: var(--sans); }
+.pkg-dlg .pkg-x { width: 32px; height: 32px; margin: -6px 10px 0 0; border-radius: 3px; background: #ec1c24; color: #fff; box-shadow: none; }
+.pkg-dlg .pkg-x svg { stroke-width: 3; }
+.pkg-dlg .pkg-sheet h3 { color: #f3d3a5; font: 700 1.3rem/1.25 var(--sans); margin: 1em 0 .4em; }
+.pkg-dlg .pkg-sheet > .group > .col > h3:first-child { color: var(--pink); text-align: center; font: 800 clamp(1.7rem, 8vw, 2.3rem)/1.1 var(--sans); margin: 0 0 .5em; padding: 0 44px; }
+.pkg-dlg .pkg-sheet .group > .cols-2 { grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 14px; }
+.pkg-dlg .pkg-sheet .group > .cols-2 h3 { color: #fff; font: 700 13px/1.3 var(--sans); margin: 0; }
+.pkg-dlg .rating { justify-content: flex-start; margin: 0 0 .4em; }
+.pkg-dlg .stars { font-size: 16px; }
+.pkg-dlg .stars-bg { color: #b9c3d6; }
+.pkg-dlg .list-highlights { background: #f3e2e2; color: #111; border: 2px solid #4a3a30; border-radius: 16px; margin-top: 4px; }
+.pkg-dlg .list-includes { padding: 0; color: #fff; }
+.pkg-dlg .list-includes li { gap: 9px; padding: 2px 0; }
+.pkg-dlg .list-includes svg { display: none; }
+.pkg-dlg .list-includes li::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle, var(--brown) 0 2.5px, #fff 3px); }
+.pkg-dlg .prose { color: #fff; font-size: 14px; line-height: 1.55; }
+.pkg-dlg .pkg-sheet h3:has(+ h3.sub) { color: #bbb; font-size: 1rem; text-decoration: line-through; margin-bottom: 0; }
+.pkg-dlg .pkg-sheet h3.sub { color: var(--pink) !important; font: 700 1.45rem/1.25 var(--sans) !important; margin: .15em 0 .3em; }
+.pkg-dlg .pkg-sheet .group > .cols-2:has(.btn) { grid-template-columns: 1fr; justify-content: stretch; gap: 10px; margin-top: 10px; }
+.pkg-dlg .pkg-sheet .btn { width: 100%; }
