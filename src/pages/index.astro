@@ -8,7 +8,6 @@ import Img from '../components/Img.astro';
 import Icon from '../components/Icon.astro';
 import Stars from '../components/Stars.astro';
 import PostList from '../components/PostList.astro';
-import BookingForm from '../components/BookingForm.astro';
 import { uploadImage } from '../lib/images';
 import home from '../data/pages/home.json';
 import { SITE, LINKS } from '../config';
@@ -287,16 +286,6 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
     </div>
   </section>
 
-  <!-- Booking -->
-  <section class="sec-tight" id="booking">
-    <div class="wrap split split-top">
-      <div>
-        <h2 class="title">Book a Session</h2>
-        <p>Choose a package, pick your date and time, and the button opens WhatsApp with your booking details ready to send. Prefer Telegram? Use the Telegram button.</p>
-      </div>
-      <BookingForm id="home-booking-form" />
-    </div>
-  </section>
 
   </div>
 </Base>
