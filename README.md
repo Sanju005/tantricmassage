@@ -19,9 +19,10 @@ npx wrangler deploy
 | Blog posts (served at `/<slug>/`) | `src/content/blog/*.md` (`slug` in frontmatter = exact WordPress slug) |
 | Images (WebP) | `src/assets/uploads/<year>/<month>/` |
 | Meta descriptions for pages | `src/data/seo.ts` |
-| Business details, WhatsApp/Telegram links, nav, Web3Forms key | `src/config.ts` |
+| Business details, WhatsApp/Telegram links, nav | `src/config.ts` |
 | 301 redirects / headers | `public/_redirects`, `public/_headers` |
 
-## Before going live
+## Booking
 
-- Set `WEB3FORMS_ACCESS_KEY` in `src/config.ts` (booking + review forms).
+There is no form service. The booking form (`src/components/BookingForm.astro`) opens
+WhatsApp (`wa.me/60164649008`) with the chosen package, place, date and time pre-filled.

@@ -26,6 +26,8 @@ export function prepare(tree: Node[], { h1 = true } = {}): Node[] {
   const out = clone(tree);
   let first = h1;
   const walk = (nodes: Node[], columnHeading?: string) => {
+    // review form removed: drop its heading too
+    for (let i = nodes.length - 1; i >= 0; i--) if (nodes[i].t === 'h' && /^Write Review/i.test(nodes[i].text)) nodes.splice(i, 1);
     for (const n of nodes) {
       if (n.t === 'h') {
         if (first) { n.tag = 'h1'; first = false; }

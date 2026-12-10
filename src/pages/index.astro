@@ -8,7 +8,6 @@ import Img from '../components/Img.astro';
 import Icon from '../components/Icon.astro';
 import Stars from '../components/Stars.astro';
 import PostList from '../components/PostList.astro';
-import ReviewForm from '../components/ReviewForm.astro';
 import BookingForm from '../components/BookingForm.astro';
 import ContactButtons from '../components/ContactButtons.astro';
 import { uploadImage } from '../lib/images';
@@ -38,7 +37,7 @@ const fakes = { kicker: C(15)[1], h: C(15)[2], items: C(15)[3].items };
 const otherHead = C(16)[0];
 const other = C(17).flatMap((s: any) => s.c.map((col: any) => ({ h: col.c[0].text, html: col.c[1].html })));
 const moms = { h: C(18)[0], sub: C(18)[1], items: [C(19, 0), C(19, 1)].flatMap((col) => [{ h: col[0].text, html: col[1].html }, { h: col[2].text, html: col[3].html }]), img: C(19, 2)[0] };
-const reviews = { kicker: C(20)[1], h: C(20)[2], items: C(20)[3].items, formHead: C(20)[4] };
+const reviews = { kicker: C(20)[1], h: C(20)[2], items: C(20)[3].items };
 const news = C(22)[1];
 
 const anchorFix = (h: string) => (h === '#review' ? '#faq' : h);
@@ -263,10 +262,6 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
       <div class="cards">
         {reviews.items.map((r: any) => <figure class="card review"><Stars rating={r.rating} /><blockquote>“{r.content}”</blockquote><figcaption><strong>{r.name}</strong>, {r.title}</figcaption></figure>)}
       </div>
-      <div class="narrow">
-        <h3 class="center">{reviews.formHead.text}</h3>
-        <ReviewForm />
-      </div>
     </div>
   </section>
 
@@ -284,7 +279,7 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
     <div class="wrap split">
       <div>
         <h2>Book a Session</h2>
-        <p>Choose a package, then book a date and time by WhatsApp or Telegram, or send a request below and receive the price &amp; details by email.</p>
+        <p>Choose a package, pick your date and time below, and the button opens WhatsApp with your booking details ready to send. Prefer Telegram? Use the Telegram button.</p>
         <ContactButtons />
         <p><a class="link-arrow" href="/anonymous-booking/">Explore Packages &amp; Book Anonymously!</a></p>
       </div>

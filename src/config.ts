@@ -14,14 +14,9 @@ export const SITE = {
 export const LINKS = {
   whatsapp: 'https://api.whatsapp.com/send?phone=60164649008&text=Hi..☺️%20I%20would%20like%20to%20know%20about%20massage',
   telegram: 'https://t.me/+60164649008',
-  email: 'mailto:tantrichealingspa@gmail.com',
+  /** Booking form opens this with the chosen options as ?text= */
+  waBase: 'https://wa.me/60164649008',
 };
-
-/**
- * Web3Forms access key. Replace with the real key from https://web3forms.com
- * (it is safe to publish: it only allows sending to your inbox).
- */
-export const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
 
 export const NAV = [
   { label: 'Home', href: '/' },
