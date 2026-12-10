@@ -446,5 +446,3 @@ html.quiz-open { overflow: hidden; }
 .pkg-dlg .pkg-sheet h2:first-child, .pkg-dlg .pkg-sheet .col > h3:first-child { margin-top: 0; padding-right: 40px; }
 html:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .pkg-dlg[open] { animation: none; } }
-.choice-bar { background: #fff; border-radius: 14px; padding: 10px 14px; margin: 0 auto 14px; max-width: 560px; text-align: center; font-size: 14px; box-shadow: 0 2px 10px rgba(0, 0, 0, .06); }
-.choice-bar strong { color: var(--pink); }

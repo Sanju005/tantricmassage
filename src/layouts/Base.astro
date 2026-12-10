@@ -138,16 +138,12 @@ const path = Astro.url.pathname;
     document.querySelectorAll('dialog.pkg-dlg').forEach(function (d) {
       d.addEventListener('click', function (e) { if (e.target === d) d.close(); }); // tap on backdrop closes
     });
-    // answers from the package quiz (?who=&place=&dur=): show them and pre-fill the booking messages
+    // answers from the package quiz (?who=&place=&dur=): pre-fill the booking messages
     (function () {
       var u = new URLSearchParams(location.search), who = u.get('who'), place = u.get('place'), dur = u.get('dur');
       var row = document.querySelector('.pkg-row');
       if (!who || !row) return;
       var whoTxt = who === 'couple' ? 'A Couple' : 'A Lady';
-      var bar = document.createElement('p'); bar.className = 'choice-bar';
-      bar.innerHTML = 'Your choice: <strong></strong> — here are your packages 💖';
-      bar.querySelector('strong').textContent = [who === 'couple' ? 'Couple' : 'Lady', place, dur].filter(Boolean).join(' · ');
-      row.parentNode.insertBefore(bar, row);
       var extra = '\n• I am: ' + whoTxt + (place ? '\n• Place: ' + place : '') + (dur ? '\n• Duration: ' + dur : '');
       document.querySelectorAll('.pkg-dlg a[href*="text="]').forEach(function (a) {
         try {
