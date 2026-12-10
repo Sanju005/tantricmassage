@@ -446,3 +446,4 @@ html.quiz-open { overflow: hidden; }
 .pkg-dlg .pkg-sheet h2:first-child, .pkg-dlg .pkg-sheet .col > h3:first-child { margin-top: 0; padding-right: 40px; }
 html:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .pkg-dlg[open] { animation: none; } }
+body.no-float { padding-bottom: 0; }

@@ -36,6 +36,8 @@ if (breadcrumbs && breadcrumbs.length > 1) {
   });
 }
 const path = Astro.url.pathname;
+/** package pages: no floating "See packages" button (and no quiz) */
+const isPkgPage = ['/packages/', '/ladies/', '/couple/', '/men/', '/ladies-package/'].includes(path);
 ---
 <!doctype html>
 <html lang="en">
@@ -68,7 +70,7 @@ const path = Astro.url.pathname;
   <meta name="twitter:image" content={ogUrl} />
   {ld.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
 </head>
-<body>
+<body class={isPkgPage ? 'no-float' : undefined}>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -103,10 +105,10 @@ const path = Astro.url.pathname;
     <div class="footer-band"></div>
   </footer>
 
-  {path !== '/packages/' && (
+  {!isPkgPage && (
     <a class="float-pkg" href="/packages/" aria-haspopup="dialog"><span>SEE MASSAGE PACKAGES</span></a>
   )}
-  <PackageQuiz />
+  {!isPkgPage && <PackageQuiz />}
 
   <script is:inline>
     (function () {
