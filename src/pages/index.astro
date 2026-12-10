@@ -8,6 +8,7 @@ import Img from '../components/Img.astro';
 import Icon from '../components/Icon.astro';
 import Stars from '../components/Stars.astro';
 import PostList from '../components/PostList.astro';
+import HowToBook from '../components/HowToBook.astro';
 import { uploadImage } from '../lib/images';
 import home from '../data/pages/home.json';
 import { SITE, LINKS } from '../config';
@@ -29,7 +30,6 @@ const benefits = { img: C(8, 0)[0], h: C(8, 1)[1], sub: C(8, 1)[2], lists: C(8, 
 const privacyCol = C(9, 0);
 const privacy = { h: privacyCol[1], blocks: [2, 4, 6, 8].map((i) => ({ h: privacyCol[i], html: privacyCol[i + 1] })), badges: C(9, 1)[0].c.map((col: any) => col.c[0].text) };
 const samples = { h: C(10)[1], sub: C(10)[2], imgs: T[11].c.map((col: any) => col.c[0]), galleryBtn: C(12, 0)[0], img: C(12, 1)[0] };
-const book = { h: C(13)[1], sub: C(13)[2], steps: [C(13)[3], C(13)[4]].flatMap((s: any) => s.c.map((col: any) => ({ step: col.c[0].text, ...col.c[1] }))), img: C(13, 1)[0] };
 const programs = T[14].c.map((col: any) => ({ h: col.c[0].text, images: col.c[1].images }));
 const fakes = { kicker: C(15)[1], h: C(15)[2], items: C(15)[3].items };
 const otherHead = C(16)[0];
@@ -206,19 +206,7 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   </section>
 
   <!-- How to book (6 steps) -->
-  <section class="sec-tight" id="book">
-    <div class="wrap split">
-      <div>
-        <h2 class="title">{book.h.text}</h2>
-        <p class="subtitle">{book.sub.text}</p>
-        <ol class="steps">
-          {book.steps.map((s: any) => <li><strong>{s.step}</strong><Icon name={s.icon} size={34} /><span>{s.title}</span></li>)}
-        </ol>
-      </div>
-      <Img src={book.img.src} alt={book.img.alt} class="media" />
-    </div>
-    <div class="wrap"><div class="lotus-divider"><Icon name="lotus" size={20} /></div></div>
-  </section>
+  <HowToBook />
 
   <!-- Programs -->
   <section class="sec-tight">

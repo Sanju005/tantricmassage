@@ -1,5 +1,23 @@
 ---
-import Page from '../layouts/Page.astro';
-import page from '../data/pages/contact.json';
+/** /contact/ – "How to Book?" in the menu: the booking steps from the homepage + latest blog posts. */
+import Base from '../layouts/Base.astro';
+import HowToBook from '../components/HowToBook.astro';
+import PostList from '../components/PostList.astro';
+import Icon from '../components/Icon.astro';
+import { PAGE_SEO } from '../data/seo';
+import { SITE } from '../config';
 ---
-<Page page={page} />
+<Base title={`How to Book - ${SITE.name}`} description={PAGE_SEO.contact.description}
+  breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'How to Book', href: '/contact/' }]}>
+  <div class="home page-contact">
+    <HowToBook h1 />
+
+    <section class="sec-tight" id="blogs">
+      <div class="wrap">
+        <h2 class="title">Blogs</h2>
+        <PostList limit={3} />
+        <p class="btn-wrap center"><a class="btn btn-primary" href="/blog/">View All Blogs <Icon name="arrow-right" size={18} /></a></p>
+      </div>
+    </section>
+  </div>
+</Base>

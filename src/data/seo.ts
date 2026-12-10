@@ -15,7 +15,7 @@ export const PAGE_SEO: Record<string, { description: string; source: 'export' | 
   'clients-privacy': { source: 'new', description: 'Privacy and etiquette before booking: confidential sessions, appointments for ladies and couples 18+, hygiene, preparation and session timing.' },
   blog: { source: 'new', description: 'Articles on tantric and yoni massage in Kuala Lumpur: what to expect, benefits, safety, couples sessions and answers to common questions.' },
   'anonymous-booking': { source: 'new', description: 'Book a tantric massage in Kuala Lumpur anonymously by email or Telegram. Choose a package, date, time and location and receive a quotation.' },
-  contact: { source: 'new', description: 'Contact Professional Healing Massage in Kuala Lumpur: book a session by WhatsApp, Telegram or email, or send a booking request online.' },
+  contact: { source: 'new', description: 'How to book a Professional Healing Massage session in Kuala Lumpur: browse the website, choose a package, message the masseur on WhatsApp, pick a date and time.' },
   'ladies-package': { source: 'new', description: 'Tantric yoni massage packages for ladies in Kuala Lumpur: Unlimited, Extreme and Day packages with prices and session lengths.' },
   gallery: { source: 'new', description: 'Sample video and images to help you understand a healing massage session, plus reasons to choose this Kuala Lumpur masseur.' },
   couple: { source: 'new', description: 'Tantric massage packages for couples in Kuala Lumpur: Premium and Standard packages with what is included, prices and booking options.' },

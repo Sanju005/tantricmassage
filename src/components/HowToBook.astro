@@ -1,0 +1,25 @@
+---
+/** "How to book" (6 steps + image) from the homepage export – used on / and /contact/. */
+import Img from './Img.astro';
+import Icon from './Icon.astro';
+import home from '../data/pages/home.json';
+
+interface Props { h1?: boolean }
+const { h1 = false } = Astro.props;
+const C = (s: number, c = 0): any[] => (home.tree as any[])[s].c[c].c;
+const book = { h: C(13)[1], sub: C(13)[2], steps: [C(13)[3], C(13)[4]].flatMap((s: any) => s.c.map((col: any) => ({ step: col.c[0].text, ...col.c[1] }))), img: C(13, 1)[0] };
+const H = h1 ? 'h1' : 'h2';
+---
+<section class="sec-tight" id="book">
+  <div class="wrap split">
+    <div>
+      <H class="title">{book.h.text}</H>
+      <p class="subtitle">{book.sub.text}</p>
+      <ol class="steps">
+        {book.steps.map((s: any) => <li><strong>{s.step}</strong><Icon name={s.icon} size={34} /><span>{s.title}</span></li>)}
+      </ol>
+    </div>
+    <Img src={book.img.src} alt={book.img.alt} class="media" eager={h1} />
+  </div>
+  <div class="wrap"><div class="lotus-divider"><Icon name="lotus" size={20} /></div></div>
+</section>
