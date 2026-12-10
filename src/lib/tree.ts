@@ -33,6 +33,7 @@ export function prepare(tree: Node[], { h1 = true } = {}): Node[] {
         if (first) { n.tag = 'h1'; first = false; }
         else if (n.tag === 'h1') n.tag = 'h2';
       }
+      if (n.t === 'html') n.html = styleHtml(n.html);
       if (n.t === 'column') {
         const heading = (n.c || []).find((k) => k.t === 'h' && POPUP_BY_NAME[String(k.text).replace(/\s*PACKAGE$/i, '').toUpperCase()]);
         walk(n.c || [], heading ? POPUP_BY_NAME[String(heading.text).replace(/\s*PACKAGE$/i, '').toUpperCase()] : columnHeading);
@@ -46,7 +47,27 @@ export function prepare(tree: Node[], { h1 = true } = {}): Node[] {
     }
   };
   walk(out);
-  return pruneEmail(out);
+  const res = pruneEmail(out);
+  markSubheadings(res);
+  return res;
+}
+
+/** A heading directly after another heading is a subtitle (rose, smaller) – as on the old site. */
+function markSubheadings(nodes: Node[]) {
+  nodes.forEach((n, i) => {
+    const prev = nodes[i - 1];
+    if (n.t === 'h' && prev?.t === 'h' && !n.cta && prev.tag !== 'p' && !/^PACKAGE$/i.test(n.text)) n.sub = true;
+    if (n.c) markSubheadings(n.c);
+  });
+}
+
+/** Package price lines and notes get the old site's styling (struck-through normal price, 18+ note box). */
+function styleHtml(html: string): string {
+  const price = html.match(/^<p>(RM\s*[\d.,]+)\s*(?:<br>)?\s*((?:Offer Price\s*)?RM\s*[\d.,]+)<\/p>$/);
+  if (price) return `<p class="price"><del>${price[1]}</del> <strong>${price[2]}</strong></p>`;
+  if (/only for 18\+/.test(html)) return html.replace('<p>', '<p class="note-18">');
+  if (/^<p>(Offer Valid|Approx|⇣)/.test(html)) return html.replace('<p>', '<p class="small">');
+  return html;
 }
 
 /** No email booking: drop mailto links/buttons and any column or section left empty. */

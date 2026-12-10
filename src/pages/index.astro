@@ -9,7 +9,6 @@ import Icon from '../components/Icon.astro';
 import Stars from '../components/Stars.astro';
 import PostList from '../components/PostList.astro';
 import BookingForm from '../components/BookingForm.astro';
-import ContactButtons from '../components/ContactButtons.astro';
 import { uploadImage } from '../lib/images';
 import home from '../data/pages/home.json';
 import { SITE, LINKS } from '../config';
@@ -41,6 +40,13 @@ const reviews = { kicker: C(20)[1], h: C(20)[2], items: C(20)[3].items };
 const news = C(22)[1];
 
 const anchorFix = (h: string) => (h === '#review' ? '#faq' : h);
+/** Image captions from the WordPress media library (shown under the program carousels). */
+const CAPTIONS: Record<string, string> = {
+  '2023/08/Stress-Management.jpg': 'Stress Management', '2023/08/Health-Camps.jpg': 'Health Camps',
+  '2023/08/Wellness-Training.jpg': 'Wellness Training', '2023/08/Ayur-Health-Programmes.jpg': 'Ayur Health',
+  '2023/08/pregnancy-massage.jpg': 'Pregnancy Massage', '2023/08/Consultations.jpg': 'Family Consultations',
+  '2023/08/Couple-Massage.jpg': 'Couple Massage', '2023/08/Erectile-Dyfunction.jpg': 'Other Consultation',
+};
 
 const businessLd = {
   '@context': 'https://schema.org',
@@ -61,229 +67,237 @@ const businessLd = {
 const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: `${SITE.url}/` };
 ---
 <Base title={home.seoTitle} description={home.description} ogImage={uploadImage(home.ogImage!)} jsonLd={[businessLd, websiteLd]}>
+  <div class="home">
 
-  <!-- Hero + Choose a Package -->
+  <!-- Hero -->
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="kicker">{hero[0].text}</p>
-        <h1>{hero[1].text}</h1>
-        <p class="hero-sub">{hero[2].text}</p>
-        <p class="btn-wrap">
-          <a class="btn btn-primary btn-lg" href="/packages/">{C(2)[0].text}</a>
-          <a class="btn btn-wa" href={LINKS.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" size={20} /> WhatsApp</a>
-          <a class="btn btn-tg" href={LINKS.telegram} target="_blank" rel="noopener"><Icon name="telegram" size={20} /> Telegram</a>
-        </p>
-      </div>
-      <div class="hero-media">
+    <div class="wrap">
+      <p class="hero-welcome">{hero[0].text}</p>
+      <h1 class="hero-title">{hero[1].text}</h1>
+      <p class="hero-sub">{hero[2].text}</p>
+      <div class="hero-strip">
         {hero[3].images.map((im: any, i: number) => (
-          <Img src={im.src} alt={im.alt} eager={i === 0} class={`media hero-img hero-img-${i}`} sizes={i === 0 ? '(min-width: 1000px) 520px, 92vw' : '(min-width: 1000px) 170px, 30vw'} />
+          <Img src={im.src} alt={im.alt} eager={i === 0} class="hero-img" sizes="(min-width: 1000px) 260px, 80vw" />
         ))}
       </div>
     </div>
   </section>
 
   <!-- Stats -->
-  <section class="stats-band" aria-label="Highlights">
+  <section class="sec-tight">
     <div class="wrap stats">
       {stats.map((s: any) => (
-        <div class="stat">
-          <span class="stat-icon"><Icon name={s.icon} /></span>
-          <strong>{s.number ?? 100}{s.suffix}</strong>
+        <div class="stat-box">
+          <span class="stat-icon"><Icon name={s.icon} size={34} /></span>
           <span class="stat-label">{s.label}</span>
-          <span>{s.title}</span>
+          <strong class="stat-num">{s.number ?? 100}{s.suffix}</strong>
+          <span class="stat-title">{s.title}</span>
         </div>
       ))}
     </div>
+    <div class="wrap"><div class="lotus-divider"><Icon name="lotus" size={20} /></div></div>
   </section>
 
-  <!-- Client's questions (Q&A accordion) -->
-  <section class="sec" id="faq">
-    <div class="wrap narrow">
-      <h2>{faqHead.text}</h2>
-      <p class="online"><span class="dot" aria-hidden="true"></span> {online.title}: {online.number}</p>
-      <div class="qa">
+  <!-- Choose a package + Client's questions -->
+  <section class="sec-tight" id="faq">
+    <div class="wrap">
+      <p class="btn-wrap center"><a class="btn btn-primary btn-lg" href="/packages/"><Icon name="arrow-right" size={20} /> {C(2)[0].text}</a></p>
+      <h2 class="title">{faqHead.text}</h2>
+      <div class="online-now"><strong>{online.number}</strong><span>{online.title}</span></div>
+      <div class="slider">
         {faq.map((q: any) => (
-          <details class="qa-item"><summary>{q.title}</summary><p>{q.content}</p><p class="qa-by">— {q.name}</p></details>
+          <article class="rcard"><header><span class="rname">{q.name}</span><strong class="rq">{q.title}</strong><span class="rok"><Icon name="check-circle" size={16} /></span></header><p>{q.content}</p></article>
         ))}
       </div>
-      <nav class="chips" aria-label="On this page">
-        {quickBtns.map((b: any) => <a class="chip" href={anchorFix(b.href)}>{b.text}</a>)}
+      <nav class="pill-row" aria-label="On this page">
+        {quickBtns.map((b: any) => <a class="btn btn-primary btn-sm" href={anchorFix(b.href)}><Icon name="heart-fill" size={14} /> {b.text}</a>)}
       </nav>
-    </div>
-  </section>
-
-  <section class="sec alt quick">
-    <div class="wrap">
-      <ul class="quick-grid">
-        {quickBoxes.map((b: any) => <li><a class="iconbox" href={b.href}><span class="ib-icon"><Icon name={b.icon} /></span><span class="ib-title">{b.title}</span></a></li>)}
+      <div class="lotus-divider"><Icon name="lotus" size={20} /></div>
+      <ul class="quick-tiles">
+        {quickBoxes.map((b: any) => <li><a href={b.href}><span class="tile"><Icon name={b.icon} size={34} /></span><span>{b.title}</span></a></li>)}
       </ul>
     </div>
   </section>
 
-  <section class="sec">
+  <!-- Slogan -->
+  <section class="sec-tight">
     <div class="wrap split">
       <Img src={slogan.img.src} alt={slogan.img.alt} class="media" />
       <div>
-        <h2>{slogan.h.text}</h2>
-        <div class="prose lead" set:html={slogan.html.html} />
-        <p><a class="link-arrow" href="/anonymous-booking/">{slogan.sub.text}</a></p>
+        <h2 class="title">{slogan.h.text}</h2>
+        <div class="prose" set:html={slogan.html.html} />
+        <p class="title-sm"><a href="/anonymous-booking/">{slogan.sub.text}</a></p>
       </div>
     </div>
   </section>
 
   <!-- Why me -->
-  <section class="sec alt" id="Why">
+  <section class="sec-tight" id="Why">
     <div class="wrap split">
       <div>
-        <p class="kicker">{why.kicker.text}</p>
-        <h2>{why.h.text}</h2>
-        <ul class="feature-grid">
-          {why.items.map((i: any) => <li class="iconbox"><span class="ib-icon"><Icon name={i.icon || 'star'} /></span><span class="ib-title">{i.title}</span></li>)}
+        <h2 class="title">{why.kicker.text}</h2>
+        <p class="subtitle">{why.h.text}</p>
+        <ul class="icon-grid">
+          {why.items.map((i: any) => <li><Icon name={i.icon || 'star'} size={30} /><span>{i.title}</span></li>)}
         </ul>
       </div>
       <Img src={why.img.src} alt={why.img.alt} class="media" />
     </div>
+    <div class="wrap"><div class="lotus-divider"><Icon name="lotus" size={20} /></div></div>
   </section>
 
   <!-- What is healing -->
-  <section class="sec" id="Tantra">
+  <section class="sec-tight" id="Tantra">
     <div class="wrap split">
       <div>
-        <h2>{healing.h.text}</h2>
-        <p class="sub">{healing.sub.text}</p>
+        <h2 class="title">{healing.h.text}</h2>
+        <p class="subtitle">{healing.sub.text}</p>
         <div class="prose" set:html={healing.html.html} />
-        <blockquote class="pull">{healing.q1.text}</blockquote>
-        <blockquote class="pull">{healing.q2.text}</blockquote>
+        <p class="tan-pill">{healing.q1.text}</p>
+        <p class="tan-pill">{healing.q2.text}</p>
       </div>
       <div class="bars">
         {healing.bars.map((b: any) => (
-          <div class="progress"><div class="progress-label"><span>{b.text}</span><span>{b.percent}%</span></div><div class="progress-bar"><span style={`width:${b.percent}%`}></span></div></div>
+          <div class="pbar"><span style={`width:${b.percent}%`}>{b.text} <b>{b.percent}%</b></span></div>
         ))}
       </div>
     </div>
+    <div class="wrap"><div class="lotus-divider"><Icon name="lotus" size={20} /></div></div>
   </section>
 
   <!-- Benefits -->
-  <section class="sec alt" id="Benefits">
-    <div class="wrap split">
+  <section class="sec-tight" id="Benefits">
+    <div class="wrap split split-top">
       <Img src={benefits.img.src} alt={benefits.img.alt} class="media" />
       <div>
-        <h2>{benefits.h.text}</h2>
-        <p class="sub">{benefits.sub.text}</p>
-        <div class="cols cols-2 benefit-lists">
-          {benefits.lists.map((l: any) => <div class="prose checklist" set:html={l.html} />)}
-        </div>
+        <h2 class="title">{benefits.h.text}</h2>
+        <p class="subtitle">{benefits.sub.text}</p>
+        <div class="two-lists">{benefits.lists.map((l: any) => <div class="prose" set:html={l.html} />)}</div>
       </div>
     </div>
+    <div class="wrap"><div class="lotus-divider"><Icon name="lotus" size={20} /></div></div>
   </section>
 
   <!-- Privacy -->
-  <section class="sec" id="Privacy">
-    <div class="wrap">
-      <h2>{privacy.h.text}</h2>
-      <div class="cols cols-2">
-        {privacy.blocks.map((b) => <div class="card"><h3>{b.h.text}</h3><div class="prose" set:html={b.html.html} /></div>)}
+  <section class="sec-tight" id="Privacy">
+    <div class="wrap split">
+      <div>
+        <h2 class="title">{privacy.h.text}</h2>
+        {privacy.blocks.map((b) => <><h3 class="u-title">{b.h.text}</h3><div class="prose small-prose" set:html={b.html.html} /></>)}
       </div>
-      <p class="badges">{privacy.badges.map((b: string) => <span class="badge"><Icon name="lock" size={18} /> {b}</span>)}</p>
+      <p class="pair-badges">{privacy.badges.map((b: string) => <span>{b}</span>)}</p>
     </div>
   </section>
 
   <!-- Sample images -->
-  <section class="sec alt" id="images">
+  <section class="sec-tight" id="images">
     <div class="wrap">
-      <h2>{samples.h.text}</h2>
-      <p class="sub">{samples.sub.text}</p>
-      <div class="thumbs">{samples.imgs.map((i: any) => <Img src={i.src} alt={i.alt} class="media" sizes="(min-width: 700px) 270px, 45vw" />)}</div>
-      <p class="btn-wrap"><a class="btn btn-ghost" href="/gallery/">{samples.galleryBtn.button}</a> <a class="btn btn-primary" href="/packages/">{C(2)[0].text}</a></p>
+      <h2 class="title">{samples.h.text}</h2>
+      <p class="subtitle">{samples.sub.text}</p>
+      <div class="thumbs">
+        {samples.imgs.map((i: any) => <Img src={i.src} alt={i.alt} class="media" sizes="(min-width: 700px) 270px, 45vw" />)}
+        <a class="btn btn-green thumbs-btn" href="/gallery/">{samples.galleryBtn.button}</a>
+      </div>
+      <div class="split">
+        <p class="btn-wrap center"><a class="btn btn-primary" href="/packages/"><Icon name="arrow-right" size={18} /> {C(2)[0].text}</a></p>
+        <Img src={samples.img.src} alt={samples.img.alt} class="media" />
+      </div>
     </div>
   </section>
 
-  <!-- 6-step booking -->
-  <section class="sec" id="book">
+  <!-- How to book (6 steps) -->
+  <section class="sec-tight" id="book">
     <div class="wrap split">
       <div>
-        <h2>{book.h.text}</h2>
-        <p class="sub">{book.sub.text}</p>
+        <h2 class="title">{book.h.text}</h2>
+        <p class="subtitle">{book.sub.text}</p>
         <ol class="steps">
-          {book.steps.map((s: any) => <li><span class="step-no">{s.step.replace(/\s*>$/, '')}</span><span class="ib-icon"><Icon name={s.icon} /></span><span class="ib-title">{s.title}</span></li>)}
+          {book.steps.map((s: any) => <li><strong>{s.step}</strong><Icon name={s.icon} size={34} /><span>{s.title}</span></li>)}
         </ol>
-        <p class="btn-wrap"><a class="btn btn-primary" href="/packages/">{C(2)[0].text}</a></p>
+        <p class="btn-wrap center"><a class="btn btn-primary" href="/packages/"><Icon name="arrow-right" size={18} /> {C(2)[0].text}</a></p>
       </div>
       <Img src={book.img.src} alt={book.img.alt} class="media" />
     </div>
+    <div class="wrap"><div class="lotus-divider"><Icon name="lotus" size={20} /></div></div>
   </section>
 
   <!-- Programs -->
-  <section class="sec alt">
-    <div class="wrap cols cols-2">
+  <section class="sec-tight">
+    <div class="wrap split split-top">
       {programs.map((p: any) => (
         <div>
-          <h2>{p.h}</h2>
-          <div class="strip">{p.images.map((i: any) => <Img src={i.src} alt={i.alt} class="media" sizes="(min-width: 700px) 240px, 60vw" />)}</div>
+          <h2 class="title">{p.h}</h2>
+          <div class="carousel">{p.images.map((i: any) => <figure><Img src={i.src} alt={i.alt} class="media" sizes="(min-width: 1000px) 170px, 40vw" /><figcaption>{CAPTIONS[i.src]}</figcaption></figure>)}</div>
         </div>
       ))}
     </div>
+    <div class="wrap"><div class="lotus-divider"><Icon name="lotus" size={20} /></div></div>
   </section>
 
   <!-- How to find fakes -->
-  <section class="sec" id="fake">
+  <section class="sec-tight" id="fake">
     <div class="wrap">
-      <p class="kicker">{fakes.kicker.text}</p>
-      <h2>{fakes.h.text}</h2>
-      <div class="cards">{fakes.items.map((i: any) => <div class="card tip"><h3>{i.name}</h3><p>{i.content}</p></div>)}</div>
+      <h2 class="title">{fakes.kicker.text}</h2>
+      <p class="subtitle">{fakes.h.text}</p>
+      <div class="slider">{fakes.items.map((i: any) => <article class="rcard tip"><header><strong>{i.name}</strong></header><p>{i.content}</p></article>)}</div>
+      <div class="lotus-divider"><Icon name="lotus" size={20} /></div>
     </div>
   </section>
 
   <!-- Other treatments -->
-  <section class="sec alt">
+  <section class="sec-tight">
     <div class="wrap">
-      <h2>{otherHead.text}</h2>
-      <div class="cards cards-4">{other.map((o: any) => <div class="card"><h3>{o.h}</h3><div class="prose" set:html={o.html} /></div>)}</div>
+      <h2 class="title">{otherHead.text}</h2>
+      <div class="checker">{other.map((o: any) => <div><h3>{o.h}</h3><div set:html={o.html} /></div>)}</div>
+      <div class="lotus-divider"><Icon name="lotus" size={20} /></div>
     </div>
   </section>
 
-  <section class="sec">
+  <!-- Busy moms -->
+  <section class="sec-tight">
     <div class="wrap">
-      <h2>{moms.h.text}</h2>
-      <p class="sub">{moms.sub.text}</p>
-      <div class="split">
-        <div class="cols cols-2">{moms.items.map((o: any) => <div><h3>{o.h}</h3><div class="prose" set:html={o.html} /></div>)}</div>
+      <h2 class="title">{moms.h.text}</h2>
+      <p class="subtitle">{moms.sub.text}</p>
+      <div class="moms">
+        <div class="moms-grid">{moms.items.map((o: any) => <div><h3>{o.h}</h3><div set:html={o.html} /></div>)}</div>
         <Img src={moms.img.src} alt={moms.img.alt} class="media" />
       </div>
+      <div class="lotus-divider"><Icon name="lotus" size={20} /></div>
     </div>
   </section>
 
   <!-- Reviews -->
-  <section class="sec alt" id="Review">
+  <section class="sec-tight" id="Review">
     <div class="wrap">
-      <p class="kicker">{reviews.kicker.text}</p>
-      <h2>{reviews.h.text}</h2>
-      <div class="cards">
-        {reviews.items.map((r: any) => <figure class="card review"><Stars rating={r.rating} /><blockquote>“{r.content}”</blockquote><figcaption><strong>{r.name}</strong>, {r.title}</figcaption></figure>)}
+      <h2 class="title">{reviews.kicker.text}</h2>
+      <p class="subtitle">{reviews.h.text}</p>
+      <div class="slider">
+        {reviews.items.map((r: any) => <figure class="rcard"><header><span class="rname">{r.name}</span><Stars rating={r.rating} /><span class="rplace">{r.title}</span></header><blockquote>{r.content}</blockquote></figure>)}
       </div>
+      <div class="lotus-divider"><Icon name="lotus" size={20} /></div>
     </div>
   </section>
 
-  <!-- Blog teaser -->
-  <section class="sec" id="News">
+  <!-- News -->
+  <section class="sec-tight" id="News">
     <div class="wrap">
-      <h2>{news.text}</h2>
+      <h2 class="title">{news.text}</h2>
       <PostList limit={3} />
-      <p class="btn-wrap center"><a class="btn btn-ghost" href="/blog/">Read the blog</a></p>
+      <div class="lotus-divider"><Icon name="lotus" size={20} /></div>
     </div>
   </section>
 
-  <!-- Booking / contact -->
-  <section class="sec booking" id="booking">
-    <div class="wrap split">
+  <!-- Booking -->
+  <section class="sec-tight" id="booking">
+    <div class="wrap split split-top">
       <div>
-        <h2>Book a Session</h2>
-        <p>Choose a package, pick your date and time below, and the button opens WhatsApp with your booking details ready to send. Prefer Telegram? Use the Telegram button.</p>
-        <ContactButtons />
-        <p><a class="link-arrow" href="/anonymous-booking/">Explore Packages &amp; Book Anonymously!</a></p>
+        <h2 class="title">Book a Session</h2>
+        <p>Choose a package, pick your date and time, and the button opens WhatsApp with your booking details ready to send. Prefer Telegram? Use the Telegram button.</p>
+        <p class="title-sm"><a href="/anonymous-booking/">Explore Packages &amp; Book Anonymously!</a></p>
       </div>
       <BookingForm id="home-booking-form" />
     </div>
   </section>
+
+  </div>
 </Base>

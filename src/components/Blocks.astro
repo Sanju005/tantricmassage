@@ -47,7 +47,7 @@ const colsOf = (n: Node) => (n.c || []).filter((k) => k.t === 'column').length;
       const href = resolveHref(n.href);
       if (n.cta && href) return <a class={`btn ${ctaClass(href)}`} href={href} {...linkAttrs(href)}><Icon name={ctaIcon(href)} size={20} /> {n.text}</a>;
       const Tag = (inPopup && n.tag === 'h2' ? 'h3' : n.tag === 'p' ? 'p' : n.tag) as any;
-      const cls = n.tag === 'p' ? 'kicker' : undefined;
+      const cls = [n.tag === 'p' ? 'h-p' : '', n.sub ? 'sub' : ''].filter(Boolean).join(' ') || undefined;
       return <Tag class={cls}>{href ? <a href={href} {...linkAttrs(href)}>{n.text}</a> : n.text}</Tag>;
     }
     case 'html':
@@ -69,30 +69,38 @@ const colsOf = (n: Node) => (n.c || []).filter((k) => k.t === 'column').length;
       }
       const href = resolveHref(n.href) || '/packages/';
       const isChat = /whatsapp|t\.me/.test(href);
-      return <p class="btn-wrap"><a class={`btn ${isChat ? ctaClass(href) : 'btn-primary'}`} href={href} {...linkAttrs(href)}>{isChat && <Icon name={ctaIcon(href)} size={20} />} {n.text}</a></p>;
+      return <p class="btn-wrap"><a class={`btn ${isChat ? ctaClass(href) : 'btn-primary'}`} href={href} {...linkAttrs(href)}>{isChat ? <Icon name={ctaIcon(href)} size={20} /> : href === '/packages/' && <Icon name="arrow-right" size={18} />} {n.text}</a></p>;
     }
     case 'iconbox': {
       const href = resolveHref(n.href);
-      const body = <><span class="ib-icon"><Icon name={n.icon} /></span><span class="ib-title">{n.title}</span>{n.desc && <span class="ib-desc" set:html={n.desc} />}</>;
-      return href ? <a class="iconbox" href={href}>{body}</a> : <div class="iconbox">{body}</div>;
+      const body = n.desc
+        ? <><span class="ib-icon"><Icon name={n.icon} /></span><span><span class="ib-title">{n.title}</span><span class="ib-desc" set:html={n.desc} /></span></>
+        : <><span class="ib-icon"><Icon name={n.icon} /></span><span class="ib-title">{n.title}</span></>;
+      const cls = n.desc ? 'iconbox ib-row' : 'iconbox';
+      return href ? <a class={cls} href={href}>{body}</a> : <div class={cls}>{body}</div>;
     }
-    case 'list':
-      return <ul class="ticks">{n.items.map((i: any, idx: number) => {
+    case 'list': {
+      const first = n.items[0]?.text || '';
+      const kind = /^highlights/i.test(first) ? 'list-highlights' : 'list-includes';
+      return <ul class={`ticks ${kind}`}>{n.items.map((i: any, idx: number) => {
         const head = idx === 0 && /^(highlights|what includes)/i.test(i.text);
-        return <li class={head ? 'list-head' : undefined}>{!head && <Icon name="check" size={18} />}{i.href ? <a href={resolveHref(i.href)}>{i.text}</a> : i.text}</li>;
+        const plain = /^and more/i.test(i.text);
+        const icon = /^approx/i.test(i.text) ? 'clock' : kind === 'list-highlights' ? 'check' : 'check-circle';
+        return <li class={head ? 'list-head' : plain ? 'plain' : undefined}>{!head && !plain && <Icon name={icon} size={16} />}{i.href ? <a href={resolveHref(i.href)}>{i.text}</a> : i.text}</li>;
       })}</ul>;
+    }
     case 'reviews': {
       const kind = reviewKind(n.items);
       if (kind === 'qa')
-        return <div class="qa">{n.items.map((i: any) => <details class="qa-item"><summary>{i.title}</summary><p>{i.content}</p><p class="qa-by">— {i.name}</p></details>)}</div>;
+        return <div class="slider">{n.items.map((i: any) => <article class="rcard"><header><span class="rname">{i.name}</span><strong class="rq">{i.title}</strong><span class="rok"><Icon name="check-circle" size={16} /></span></header><p>{i.content}</p></article>)}</div>;
       if (kind === 'testimonials')
-        return <div class="cards">{n.items.map((i: any) => <figure class="card review"><Stars rating={i.rating} /><blockquote>“{i.content}”</blockquote><figcaption><strong>{i.name}</strong>{i.title && <span>, {i.title}</span>}</figcaption></figure>)}</div>;
-      return <div class="cards">{n.items.map((i: any) => <div class="card tip"><h3>{i.name}</h3><p>{i.content}</p></div>)}</div>;
+        return <div class="slider">{n.items.map((i: any) => <figure class="rcard"><header><span class="rname">{i.name}</span><Stars rating={i.rating} /><span class="rplace">{i.title}</span></header><blockquote>{i.content}</blockquote></figure>)}</div>;
+      return <div class="slider">{n.items.map((i: any) => <article class="rcard tip"><header><strong>{i.name}</strong></header><p>{i.content}</p></article>)}</div>;
     }
     case 'counter':
-      return <div class="stat"><strong>{n.prefix}{n.number ?? 100}{n.suffix}</strong><span>{n.title}</span></div>;
+      return <div class={`stat${/online/i.test(n.title) ? ' online' : ''}`}><strong>{n.prefix}{n.number ?? 100}{n.suffix}</strong><span>{n.title}</span></div>;
     case 'progress':
-      return <div class="progress"><div class="progress-label"><span>{n.text || n.title}</span><span>{n.percent}%</span></div><div class="progress-bar"><span style={`width:${n.percent}%`}></span></div></div>;
+      return <div class="pbar"><span style={`width:${n.percent}%`}>{n.text || n.title} <b>{n.percent}%</b></span></div>;
     case 'stars':
       return <p class="rating">{n.title && <span>{n.title} </span>}<Stars rating={n.rating} /></p>;
     case 'accordion':

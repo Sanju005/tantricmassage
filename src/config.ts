@@ -18,9 +18,9 @@ export const LINKS = {
   waBase: 'https://wa.me/60164649008',
 };
 
+/** Main menu – same items and labels as the WordPress menu. */
 export const NAV = [
   { label: 'Home', href: '/' },
-  { label: 'Packages', href: '/packages/' },
   { label: 'Why Me?', href: '/why-me/' },
   { label: 'What is Tantra?', href: '/about-us/' },
   { label: 'Client’s Privacy', href: '/clients-privacy/' },
@@ -28,6 +28,15 @@ export const NAV = [
   { label: "Client's Questions", href: '/faq/' },
   { label: 'How to Book?', href: '/contact/' },
   { label: 'How to fine FAKES!', href: '/treatments/' },
+];
+
+/** Extra links shown in the footer (pages that were not in the WordPress menu). */
+export const FOOTER_EXTRA = [
+  { label: 'Packages', href: '/packages/' },
+  { label: 'Ladies', href: '/ladies/' },
+  { label: 'Couple', href: '/couple/' },
+  { label: 'Men', href: '/men/' },
   { label: 'Gallery', href: '/gallery/' },
   { label: 'Blog', href: '/blog/' },
+  { label: 'Anonymous Booking', href: '/anonymous-booking/' },
 ];

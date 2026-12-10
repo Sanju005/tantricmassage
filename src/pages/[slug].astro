@@ -5,6 +5,7 @@ import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import ContactButtons from '../components/ContactButtons.astro';
+import Icon from '../components/Icon.astro';
 import { getPosts, fmtDate } from '../lib/posts';
 import { SITE } from '../config';
 
@@ -37,13 +38,13 @@ const articleLd = {
 ---
 <Base title={`${d.title} - ${SITE.name}`} description={d.description} ogImage={d.heroImage} ogType="article"
   publishedTime={d.pubDate} modifiedTime={d.updatedDate} jsonLd={[articleLd]}
-  breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog/' }, { name: d.title, href: `/${post.id}/` }]}>
+  showCrumbs breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog/' }, { name: d.title, href: `/${post.id}/` }]}>
   <article class="sec post">
     <div class="wrap narrow">
       <header class="post-head">
-        {d.categories[0] && <p class="kicker">{d.categories[0]}</p>}
         <h1>{d.title}</h1>
         <p class="post-meta">By {SITE.name} · <time datetime={d.pubDate.toISOString()}>{fmtDate(d.pubDate)}</time></p>
+        <p class="btn-wrap center"><a class="btn btn-primary" href="/packages/"><Icon name="arrow-right" size={18} /> MASSAGE PACKAGES</a></p>
       </header>
       <div class="prose post-body">
         <Content />
@@ -57,7 +58,7 @@ const articleLd = {
       </aside>
     </div>
   </article>
-  <section class="sec alt">
+  <section class="sec">
     <div class="wrap">
       <h2>More from the blog</h2>
       <PostList limit={3} />
