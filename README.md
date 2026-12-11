@@ -26,3 +26,13 @@ npx wrangler deploy
 
 There is no form service. The booking form (`src/components/BookingForm.astro`) opens
 WhatsApp (`wa.me/60164649008`) with the chosen package, place, date and time pre-filled.
+
+## Writing blog posts (Pages CMS)
+
+Posts can be written in the browser with [Pages CMS](https://app.pagescms.org): sign in with GitHub,
+open `Sanju005/tantricmassage`, then **Blog posts → Add an entry**. The editor is configured in
+[`.pages.yml`](.pages.yml). Saving commits to GitHub; Cloudflare then rebuilds and publishes the site.
+
+- **URL slug** becomes the address: `https://tantricmassage.pro/<slug>/` (lowercase words with hyphens; don't change it after publishing).
+- **Featured image** is used on blog cards and social shares; insert it in the post text as well to show it at the top.
+- Uploaded images go to `src/assets/uploads/` and are converted to WebP automatically.

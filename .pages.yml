@@ -1,0 +1,70 @@
+# Pages CMS (https://app.pagescms.org) – edit blog posts from the browser.
+# Saving in Pages CMS commits to GitHub; Cloudflare rebuilds and publishes the site.
+
+media:
+  # Images are stored next to the other site images; Astro converts them to WebP at build time.
+  # The path written into posts is relative to src/content/blog/*.md (required by Astro).
+  input: src/assets/uploads
+  output: ../../assets/uploads
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+content:
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: src/content/blog
+    # The slug field becomes the file name and the post URL: https://tantricmassage.pro/<slug>/
+    filename: "{fields.slug}.md"
+    view:
+      primary: title
+      fields: [title, pubDate]
+      default: { sort: pubDate, order: desc }
+    fields:
+      - name: title
+        label: Title (H1 and Google title)
+        type: string
+        required: true
+      - name: slug
+        label: URL slug
+        description: "Lowercase words joined by hyphens, e.g. tantric-massage-guide-kl. The post will be at tantricmassage.pro/<slug>/. Do not change it after publishing."
+        type: string
+        required: true
+      - name: description
+        label: Meta description
+        description: "Shown in Google results. About 140-160 characters."
+        type: text
+        required: true
+      - name: pubDate
+        label: Published date
+        type: date
+        required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm:ss"
+      - name: updatedDate
+        label: Updated date
+        description: "Optional. Set it when you change an old post."
+        type: date
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm:ss"
+      - name: heroImage
+        label: Featured image
+        description: "Used on the blog cards and when the post is shared (Facebook, WhatsApp...). Add it to the post text too if you want it shown at the top."
+        type: image
+      - name: heroAlt
+        label: Featured image alt text
+        description: "Short description of the image, for Google and screen readers."
+        type: string
+      - name: categories
+        label: Categories
+        type: string
+        list: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: body
+        label: Post text
+        type: rich-text
